@@ -24,7 +24,7 @@ export const GEAR: GearItem[] = [
     id: 'nikon-d3400',
     name: 'Nikon D3400',
     kind: 'Camera · DSLR',
-    includes: ['D3400 body', 'Standard zoom lens (18–55mm)', 'Telephoto zoom lens', 'Battery and charger', 'Strap'],
+    includes: ['D3400 body', 'Kit zoom lens', 'Telephoto zoom lens', 'Battery and charger', 'Strap'],
     goodFor: 'Trips, nature and mountains, sports from the sideline. The telephoto pulls far-off things close.',
   },
   {
