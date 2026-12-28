@@ -7,9 +7,9 @@ import Tinted from '@/components/ui/Tinted';
 import { AGREEMENT, GEAR } from '@/lib/rentals';
 
 export const metadata: Metadata = {
-  title: 'Gear Rentals — Cameras, Power & Cards',
+  title: 'Gear Rentals — Camera, Power & Cards',
   description:
-    'Borrow cameras, power banks and SD cards from Aaryan Panchal at WPI. First rental is free. Text to check it’s free, then sign it out here.',
+    'Borrow a camera, power stations and SD cards from Aaryan Panchal at WPI. First rental is free. Text to check it’s free, then sign it out here.',
   alternates: { canonical: 'https://aaryanpanchal.com/rentals/' },
 };
 
@@ -29,7 +29,7 @@ export default function RentalsPage() {
           <Monument size="colossal" as="h1" className="mt-6">Borrow the kit.</Monument>
           <Reveal delay={160}>
             <p className="measure mt-8 text-[clamp(1.05rem,1.6vw,1.22rem)] text-[var(--color-ink-2)]">
-              Cameras, power and cards for your trip, shoot or event. Pick it up on campus, sign it out here,
+              A camera, power and cards for your trip, shoot or event. Pick it up on campus, sign it out here,
               and bring it back the way you found it.
             </p>
           </Reveal>
@@ -87,7 +87,7 @@ export default function RentalsPage() {
         </div>
         <Reveal delay={300}>
           <p className="measure mt-12 text-[var(--color-ink-2)]">
-            The first time is on me, for everyone. After that, ask me what it costs for the dates you want.
+            The first time is on me, for everyone. After that, we’ll sort out the price together when you text.
           </p>
         </Reveal>
       </Section>
