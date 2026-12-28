@@ -50,6 +50,7 @@ export const PALETTE: Record<string, Palette> = {
   writing: { chroma: 1,    becoming: 0.75, ground: [98, 0.008, 330],  accent: [55, 0.17, 330], accent2: [70, 0.15, 80],  inkHue: 320 },
   about:   { chroma: 0.95, becoming: 0.5,  ground: [98.2, 0.01, 55],  accent: [58, 0.16, 38],  accent2: [58, 0.12, 200], inkHue: 55 },
   book:    { chroma: 0.95, becoming: 0.3,  ground: [98, 0.008, 220],  accent: [56, 0.15, 228], accent2: [68, 0.16, 62],  inkHue: 225 },
+  rentals: { chroma: 0.95, becoming: 0.4,  ground: [98, 0.008, 185],  accent: [56, 0.12, 182], accent2: [70, 0.15, 70],  inkHue: 190 },
 
   // ── the spine ──────────────────────────────────────────────────
   '01-stone':       { chroma: 0,    becoming: 0,    ground: [98.4, 0.004, 95], accent: [52, 0.02, 95],  accent2: [40, 0.02, 95],  inkHue: 95 },
