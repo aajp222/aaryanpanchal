@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fukui's Crab Heritage</title>
+<meta name="claude:search" content="A long-scroll project website for a WPI Interactive Qualifying Project on Echizen crab in Fukui, Japan, and whether its Geographical Indication certification helps rural revitalization. Readers explore a history timeline, a tag explorer, interview quotes filtered by stakeholder, a bus trip planner, charts and a short quiz, on washi-paper tones with a ukiyo-e style crab illustration. Also a research report site, case study or digital exhibit.">
+<meta name="description" content="Trust and Tradition surrounding Echizen Kani: a WPI Interactive Qualifying Project at the Kyoto Project Center on Geographical Indication certification and Fukui's crab industry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#ddcdbc,#13203a);--card:light-dark(#e8dbcb,#1b2c49);--ink:light-dark(#232323,#f1e8dc);--soft:light-dark(#57524c,#c2bcb3);
+--navy:light-dark(#2e4565,#b8cbe6);--steel:light-dark(#6e83a0,#7d96b8);--pale:light-dark(#a8b6c3,#4a6489);
+--red:light-dark(#b4523a,#f08d6a);--crab:#e2502b;--sea:#254264;--line:light-dark(rgba(46,69,101,.22),rgba(241,232,220,.16));
+--btn:light-dark(rgba(46,69,101,.08),rgba(241,232,220,.08));
+--serif:Georgia,Gelasio,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--jp:"Hiragino Mincho ProN","Noto Serif JP",serif;
+--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120'%3E%3Cg fill='none' stroke='%232e4565' stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M0 20c45-10 75 10 120 0s75-10 120 0 75 10 120 0'/%3E%3Cpath d='M0 25c45-10 75 10 120 0s75-10 120 0 75 10 120 0'/%3E%3Cpath d='M0 30c45-10 75 10 120 0s75-10 120 0 75 10 120 0'/%3E%3Cpath d='M-60 80c45-10 75 10 120 0s75-10 120 0 75 10 120 0 75 10 120 0'/%3E%3Cpath d='M-60 85c45-10 75 10 120 0s75-10 120 0 75 10 120 0 75 10 120 0'/%3E%3C/g%3E%3C/svg%3E"),url(img/grain.webp);
+--wvd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120'%3E%3Cg fill='none' stroke='%23f1e8dc' stroke-opacity='.05' stroke-width='1.1'%3E%3Cpath d='M0 20c45-10 75 10 120 0s75-10 120 0 75 10 120 0'/%3E%3Cpath d='M0 25c45-10 75 10 120 0s75-10 120 0 75 10 120 0'/%3E%3Cpath d='M0 30c45-10 75 10 120 0s75-10 120 0 75 10 120 0'/%3E%3Cpath d='M-60 80c45-10 75 10 120 0s75-10 120 0 75 10 120 0 75 10 120 0'/%3E%3Cpath d='M-60 85c45-10 75 10 120 0s75-10 120 0 75 10 120 0 75 10 120 0'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--wv:var(--wvd)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wv:var(--wvd)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);background-image:var(--wv);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.kick{font:15px/1.3 var(--jp);color:var(--red);letter-spacing:.08em;margin:0 0 6px}
+.label{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:16px}
+h3{font-size:clamp(22px,2.4vw,27px);margin:0 0 10px;line-height:1.2}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:clamp(19px,2vw,22px);line-height:1.5;max-width:58ch}
+.note{font:13px/1.45 var(--sans);color:var(--soft)}
+.block{margin-top:clamp(40px,6vw,64px)}
+
+/* hero */
+.hero{text-align:center;padding:clamp(44px,8vw,90px) 0 0}
+.hero .sub{font-size:clamp(20px,2.6vw,30px);margin:10px auto 22px}
+.stats{display:flex;justify-content:center;gap:clamp(20px,8vw,120px);flex-wrap:wrap;margin:22px 0 8px}
+.stats b{display:block;font:400 clamp(32px,4vw,42px)/1 var(--serif);color:var(--navy)}
+.stats span{font:13px/1.3 var(--sans);color:var(--soft)}
+.names{font:14px/1.6 var(--sans);color:var(--soft);margin:12px auto 0;max-width:none}
+.scene{position:relative;height:clamp(300px,52vw,620px);margin-top:18px;overflow:hidden}
+.scene .stage{position:absolute;inset:0;max-width:1240px;margin:0 auto}
+.scene .sun{position:absolute;width:30%;right:9%;top:6%;aspect-ratio:207/195;background:url(img/sun.webp) center/contain no-repeat}
+.scene .cloud{position:absolute;width:38%;right:4%;top:34%}
+.scene .mt{position:absolute;left:-3%;bottom:15%;width:52%}
+.scene .mt2{position:absolute;right:-6%;bottom:15%;width:44%;transform:scaleX(-1);opacity:.75}
+.scene .crab{position:absolute;left:12%;bottom:7%;width:72%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.scene .seaband{position:absolute;left:0;right:0;bottom:0;height:22%;background:url(img/sea.webp) center top/auto 100% repeat-x,var(--sea)}
+@media (prefers-reduced-motion:no-preference){.scene .crab{animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#efe5d8;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+nav .wrap{display:flex;gap:4px 22px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{color:#d9dfe8;text-decoration:none;font:500 14px/1 var(--sans);padding:16px 0;flex:none;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:#fff;border-color:var(--crab)}
+nav .brand{font:15px/1 var(--jp);color:#f1a58c;margin-right:4px;flex:none}
+
+section{padding:clamp(56px,8vw,96px) 0 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.cardp{background:var(--card) url(img/card.webp) center/cover;border-radius:4px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+:root[data-theme=dark] .cardp{background-image:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cardp{background-image:none}}
+.objs{display:grid;gap:12px}
+.objs .cardp p{margin:0;font-size:19px;color:var(--navy);line-height:1.35}
+
+blockquote{margin:24px 0;padding:14px 0 0;border-top:3px double var(--red);max-width:30em}
+blockquote p{font:italic clamp(20px,2.2vw,24px)/1.38 var(--serif);color:var(--navy);margin:0 0 8px}
+cite{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--soft)}
+
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin:22px 0}
+.big div{border-top:1px solid var(--line);padding-top:10px}
+.big b{display:block;font:400 clamp(32px,4vw,44px)/1 var(--serif);color:var(--navy);margin-bottom:6px}
+.big b.r{color:var(--red)}
+.big span{font:14px/1.4 var(--sans);color:var(--soft)}
+
+/* controls */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chip{border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:0 16px;min-height:44px;font:500 14px/1 var(--sans);cursor:pointer}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.arrows{display:flex;gap:8px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--btn);cursor:pointer;font:20px/1 var(--sans)}
+.rowhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+
+/* timeline carousel */
+.tl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.tl .cardp{flex:0 0 min(78%,260px);scroll-snap-align:start;border-top:4px solid var(--red)}
+.tl b{display:block;font:400 34px/1 var(--serif);color:var(--red);margin-bottom:8px}
+.tl p{font-size:16px;margin:0;line-height:1.45}
+.tl .cardp.peak{border-top-color:var(--navy)}.tl .peak b{color:var(--navy)}
+
+/* tag explorer */
+.tagx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+@media(max-width:700px){.tagx{grid-template-columns:minmax(0,1fr)}}
+.tagx .swatch{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.tagx .jp{font:400 30px/1 var(--jp);color:var(--red);text-align:center}
+.tagx ul{margin:8px 0 0;padding-left:18px}.tagx li{margin:4px 0}
+
+/* bars */
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:10px;align-items:center;font:13px/1 var(--sans);color:var(--soft);margin:8px 0}
+.bar i{display:block;height:16px;background:var(--steel);border-radius:1px;transform-origin:left;transition:transform .8s}
+.bar.top i{background:var(--navy)}.bar.hot i{background:var(--red)}
+.bar span:first-child{text-align:right}
+.bar span:last-child{color:var(--ink);font-weight:600}
+.wait i{transform:scaleX(0)}
+
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:14px 0}
+.pair{display:flex;align-items:flex-end;gap:12px;height:170px;border-bottom:1px solid var(--line);padding:0 6px}
+.pair div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font:600 15px/1 var(--sans)}
+.pair i{display:block;width:100%;margin-top:6px;border-radius:1px}
+.pair .a i{background:var(--pale)}.pair .b i{background:var(--red)}
+.pcap{font:12px/1.4 var(--sans);color:var(--soft);display:flex;justify-content:space-around;margin-top:6px}
+.pfoot{font:600 12px/1.4 var(--sans);color:var(--navy);text-align:center;margin-top:4px}
+
+/* findings accordion */
+details.find{border-top:1px solid var(--line);padding:4px 0}
+details.find:last-of-type{border-bottom:1px solid var(--line)}
+details.find summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:14px;align-items:center;padding:18px 0;min-height:44px}
+details.find summary::-webkit-details-marker{display:none}
+details.find summary h3{margin:0}
+details.find summary b{font:400 clamp(26px,3.4vw,38px)/1 var(--serif);color:var(--red);text-align:right}
+details.find summary b small{display:block;font:12px/1.3 var(--sans);color:var(--soft);margin-top:4px;max-width:140px}
+details.find summary::after{content:"+";font:300 28px/1 var(--sans);color:var(--navy);transition:transform .2s;text-align:center}
+details.find[open] summary::after{transform:rotate(45deg)}
+details.find .body{padding:0 0 26px}
+@media(max-width:560px){details.find summary{grid-template-columns:minmax(0,1fr) 28px}details.find summary b{grid-column:1;grid-row:2;text-align:left}details.find summary::after{grid-row:1/3;grid-column:2}details.find summary b small{max-width:none}}
+
+/* voices */
+.voices{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.voices .cardp{flex:0 0 min(86%,360px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.voices p{font:italic 20px/1.4 var(--serif);color:var(--navy);margin:0}
+
+/* trip planner */
+.trip input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.tripbar{display:flex;height:40px;border-radius:3px;overflow:hidden;margin:12px 0 8px;font:600 12px/1 var(--sans);color:#fff}
+.tripbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:flex .3s}
+.tripout{font:400 clamp(26px,3.4vw,36px)/1.1 var(--serif);color:var(--navy);margin:6px 0}
+
+.share{display:flex;height:44px;border-radius:2px;overflow:hidden;margin:12px 0 6px}
+.share span{display:flex;align-items:center;padding:0 10px;font:600 13px/1 var(--sans);color:#fff;white-space:nowrap;overflow:hidden}
+
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.gal figure{flex:0 0 min(80%,340px);scroll-snap-align:start}
+.gal .ph{aspect-ratio:4/3;border-radius:4px;background:var(--card);border:1px dashed var(--steel);display:grid;place-items:center;font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--steel);overflow:hidden}
+.gal .ph img{width:100%;height:100%;object-fit:cover}
+figure{margin:0}
+figcaption{font:13px/1.45 var(--sans);color:var(--soft);margin-top:8px}
+.gi{display:flex;align-items:center;gap:16px;justify-content:center;margin:8px 0}
+.gi img{width:44%;max-width:190px}.gi .tag{width:24%;max-width:110px}.gi b{font:300 40px/1 var(--sans);color:var(--navy)}
+
+.steps{display:grid;gap:10px;margin:16px 0}
+.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps i{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--paper);display:grid;place-items:center;font:600 15px/1 var(--sans);font-style:normal}
+.steps b{display:block;font:400 20px/1.2 var(--serif)}
+.steps span{font:14px/1.45 var(--sans);color:var(--soft)}
+
+.places{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.panel{min-height:120px}
+
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:22px 0}
+.recs .cardp h3{margin:0 0 8px;font-size:22px}
+.recs .cardp p{font-size:16px;margin:0 0 10px}
+.recs details summary{cursor:pointer;font:600 14px/1.3 var(--sans);color:var(--red);min-height:44px;display:flex;align-items:center}
+.recs ul{margin:0;padding-left:18px;font-size:15px}
+
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.mats .cardp h4{font:400 19px/1.25 var(--serif);margin:0 0 8px}
+.mats .cardp p{font-size:15px;margin:0 0 6px}
+.mats .cardp p b{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:3px}
+
+/* quiz */
+.quiz .q{margin:0 0 22px}
+.quiz .q p{font-size:19px;margin-bottom:8px}
+.quiz .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--btn);border-radius:6px;padding:10px 14px;min-height:44px;margin:6px 0;cursor:pointer;font:15px/1.3 var(--sans)}
+.quiz .opt.ok{background:#3f7a4e;color:#fff;border-color:#3f7a4e}
+.quiz .opt.no{background:var(--red);color:#fff;border-color:var(--red)}
+.quiz .fb{font:14px/1.4 var(--sans);color:var(--soft);min-height:20px}
+.score{font:400 28px/1.1 var(--serif);color:var(--navy)}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 28px;margin:20px 0}
+.team div{border-top:1px solid var(--line);padding-top:10px}
+.team b{font:400 21px/1.2 var(--serif);display:block}
+.team em{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#fff;background:var(--red);border-radius:2px;padding:5px 7px;margin:6px 0 4px}
+.team span{display:block;font:13px/1.45 var(--sans);color:var(--soft)}
+.team .me{border-top:3px double var(--red)}
+.team .me b{color:var(--red)}
+.team .li{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--btn);color:var(--navy);text-decoration:none;font:600 13px/1 var(--sans)}
+.team .li:hover{background:var(--navy);color:var(--paper)}
+
+footer{margin-top:clamp(64px,9vw,110px);background:url(img/sea.webp) center top/auto 60px repeat-x,var(--sea);color:#efe5d8;padding:90px 0 40px}
+footer p{max-width:72ch}footer a{color:#f1a58c}
+footer .note{color:#c7bfb3}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">福井県・越前がに</p>
+    <h1>Fukui’s Crab Heritage</h1>
+    <p class="sub">Trust and Tradition surrounding Echizen Kani</p>
+    <p class="label">WPI Interactive Qualifying Project · Kyoto Project Center · December 2026</p>
+    <div class="stats">
+      <div><b class="count" data-n="125" data-s="+">125+</b><span>stakeholders contacted</span></div>
+      <div><b class="count" data-n="30">30</b><span>interviews conducted</span></div>
+      <div><b class="count" data-n="30" data-s="+">30+</b><span>marketing materials analyzed</span></div>
+    </div>
+    <p class="names">Joshua Bennett · Simon Dixon · Gavin Hayes · Ronan Melville · Aaryan Panchal</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="stage">
+      <div class="sun"></div>
+      <img class="mt" src="img/mountains.webp" alt="">
+      <img class="mt2" src="img/mountains.webp" alt="">
+      <img class="cloud" src="img/clouds.webp" alt="">
+    </div>
+    <div class="seaband"></div>
+    <div class="stage"><img class="crab" src="img/crab.webp" alt=""></div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <span class="brand">越前がに</span>
+    <a href="#introduction">Introduction</a>
+    <a href="#background">Background</a>
+    <a href="#methods">Methods</a>
+    <a href="#field">Field</a>
+    <a href="#findings">Findings</a>
+    <a href="#voices">Voices</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#team">Team</a>
+  </div>
+</nav>
+
+<main>
+<section id="introduction">
+  <div class="wrap grid2">
+    <div class="rv">
+      <p class="label">Chapter 1</p>
+      <h2>GI certification protects Echizen crab, but it can’t revitalize Fukui on its own</h2>
+      <p class="lede">Fukui’s most famous catch has been gifted to the Imperial Family since 1922 and tagged against fakes since 1997. Yet Fukui is Japan’s second least visited prefecture, and its fishing towns keep shrinking.</p>
+      <p>Working with Professor Andrea Flores Urushima of Fukui Prefectural University, we asked what Geographical Indication (GI) certification actually does for the region, and whether it can help bring rural Fukui back.</p>
+    </div>
+    <div class="objs rv">
+      <div class="cardp"><p class="label">Objective 1</p><p>Identify the current stressors on Fukui’s crab industry</p></div>
+      <div class="cardp"><p class="label">Objective 2</p><p>Assess the effectiveness of GI in relieving industry pressures</p></div>
+      <div class="cardp"><p class="label">Objective 3</p><p>Analyze the diverse ways in which Echizen crab is marketed</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <p class="label">Chapter 2</p>
+    <h2>A region losing its next generation of fishers</h2>
+    <div class="grid2 rv">
+      <div>
+        <p>Since the war, Japan’s birth rate has fallen and jobs have gathered around Tokyo. Researchers call the result the “megacity paradox”: as rural towns shrink, local businesses close, and the push to leave grows stronger.</p>
+        <p>Fukui shows it clearly. The people leaving are mostly young adults, the generation that would take over the fishing boats. Fishing is also hard to enter: boats, gear and licenses cost a lot before any profit comes, and imports keep rising.</p>
+        <blockquote><p>“In the past, we caught as much as we wanted of everything, but now everyone is thinking about protecting the resources.”</p><cite>Crab fisherman, Echizen</cite></blockquote>
+      </div>
+      <div class="big" style="margin-top:0">
+        <div><b class="count" data-n="26" data-s=" yrs">26 yrs</b><span>of population loss in a row</span></div>
+        <div><b class="count" data-n="6886">6,886</b><span>residents lost in one year, out of about 732,000</span></div>
+        <div><b class="r">12 of 17</b><span>municipalities have fewer than 50,000 people</span></div>
+        <div><b>¥6.34M</b><span>yearly fishery income per worker, about $43,000</span></div>
+      </div>
+    </div>
+
+    <div class="block rv">
+      <h3>How Japan’s fisheries govern themselves</h3>
+      <p>The government sets high-level rules like catch limits. Almost everything else is run by the fishing communities.</p>
+      <div class="steps">
+        <div><i>1</i><p><b>National government</b><span>Sets catch limits and grants fishing rights. All ministerially licensed vessels run GPS monitoring.</span></p></div>
+        <div><i>2</i><p><b>Fishery cooperative associations</b><span>Groups of local fishing households that hold the area’s fishing rights, buy fuel, ice and insurance together, and keep catch records.</span></p></div>
+        <div><i>3</i><p><b>Fishery management organizations</b><span>Run each fishery day to day: seasons, crew, gear, and more and more, branding and quality. 95% sit under a cooperative.</span></p></div>
+        <div><i>4</i><p><b>Fishers and processors</b><span>Catch, sort, tag and sell the crab, usually at auction the same day.</span></p></div>
+      </div>
+    </div>
+
+    <div class="block rv">
+      <div class="rowhead">
+        <div><h3>Five centuries of Echizen crab</h3><p class="note" style="margin:0">Swipe or use the arrows</p></div>
+        <div class="arrows"><button class="arrow" data-for="tl" data-d="-1" aria-label="Earlier">‹</button><button class="arrow" data-for="tl" data-d="1" aria-label="Later">›</button></div>
+      </div>
+      <div class="tl" id="tl" tabindex="0" aria-label="Timeline"></div>
+    </div>
+
+    <div class="block rv">
+      <h3>What makes a crab “Echizen crab”</h3>
+      <p>It is a male snow crab (<i>Chionoecetes opilio</i>) caught off the Echizen coast between November and March and landed at a Fukui port. Each one takes about ten years to reach catchable size. Pick a tag to see what it guarantees.</p>
+      <div class="chips" role="tablist" id="tagtabs"></div>
+      <div class="cardp tagx" id="tagpanel" role="tabpanel"></div>
+    </div>
+
+    <div class="block grid2 rv">
+      <div>
+        <h3>What GI certification is</h3>
+        <p>A Geographical Indication marks a product whose reputation comes from where it is made, like Champagne or Kobe beef. It aims to stop imitations, build recognition and sometimes draw tourists. Japan moved to the strict European model in 2015 and signed a mutual recognition deal with the EU in 2019.</p>
+        <p>Abroad, the benefits are real but uneven. Here is the price premium each kind of label earned in the studies we reviewed.</p>
+        <div class="wait" id="prem"></div>
+        <p class="note">PDO and PGI from European studies; MEL and MSC from a Japanese study of tuna sashimi.</p>
+      </div>
+      <figure>
+        <div class="gi"><img src="img/gi-mark.webp" alt="Japan's Geographical Indication mark, a red circle reading GI with Mount Fuji beneath"><b>+</b><img class="tag" src="img/yellow-tag.webp" alt="Illustration of the yellow Echizen crab tag with the GI mark"></div>
+        <figcaption>GI certification (2018) protects the yellow tag brand (1997). Today’s tag carries both.</figcaption>
+        <blockquote><p>“It’s a tag that’s absolutely necessary when using the name ‘Echizen Crab.’”</p><cite>Echizen Town office employee</cite></blockquote>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="wrap">
+    <p class="label">Chapter 3</p>
+    <h2>Thirty conversations, from the docks to Nishiki Market</h2>
+    <div class="grid2 rv">
+      <div>
+        <p>We reached out to more than 125 people and held 30 semi-structured interviews of 15 to 60 minutes, each starting with our consent script. We also documented every Echizen crab advertisement we found over nine days in Fukui. Tap a place to see what we did there.</p>
+        <div class="chips" role="tablist" id="placetabs"></div>
+        <div class="cardp panel" id="placepanel" role="tabpanel"></div>
+        <p class="note" style="margin-top:14px">Language was our biggest limit. We used live translated captions in interviews and ChatGPT and DeepL for written material, so some nuance may be lost. Findings reflect the people we met, not all of Fukui.</p>
+      </div>
+      <div class="cardp">
+        <p class="label">Interviews by stakeholder group</p>
+        <div class="wait" id="bars"></div>
+        <p class="note" style="margin:6px 0 0">30 interviews in total</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap rv">
+    <p class="label">From the field</p>
+    <div class="rowhead">
+      <h2 style="margin:0">Nine days in Fukui, plus Kyoto and Osaka</h2>
+      <div class="arrows"><button class="arrow" data-for="gal" data-d="-1" aria-label="Previous photo">‹</button><button class="arrow" data-for="gal" data-d="1" aria-label="Next photo">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Field photos" style="margin-top:16px"></div>
+    <p class="note" id="galnote"></p>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <p class="label">Chapter 4</p>
+    <h2>GI protects the brand, but it isn’t what sells the crab</h2>
+    <p class="lede rv">Five findings. Open any one for the evidence.</p>
+
+    <details class="find" open>
+      <summary><h3>Supply is tightening on purpose</h3><b>−30%<small>female crab limit per trip in 2023</small></b></summary>
+      <div class="body grid2">
+        <div>
+          <p>Limits on landing female crab are being cut to protect future supply. All four fishers we interviewed said catch volume drives price, so prices will likely stay high for years while the crabs mature. Most locals we asked rarely eat it.</p>
+          <blockquote><p>“Japanese people also like crab. But only if the price is right.”</p><cite>Crab restaurant owner, Kyoto</cite></blockquote>
+        </div>
+        <div>
+          <div class="pairs">
+            <div><div class="pair"><div class="a">5,000<i style="height:80%"></i></div><div class="b">3,500<i style="height:56%"></i></div></div><div class="pcap"><span>Earlier limit</span><span>2023 season</span></div><div class="pfoot">Fukui Shimbun (2023)</div></div>
+            <div><div class="pair"><div class="a">3,000<i style="height:48%"></i></div><div class="b">2,000<i style="height:32%"></i></div></div><div class="pcap"><span>Last year</span><span>This year</span></div><div class="pfoot">Seafood processor, Mikuni</div></div>
+          </div>
+          <p class="note">Female crabs allowed per fishing trip</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="find">
+      <summary><h3>The buyers are aging, and they have to travel</h3><b>96%<small>of Echizen crab stays in Fukui</small></b></summary>
+      <div class="body grid2">
+        <div>
+          <p>At the 2015 Echizen crab festival, 42.6% of 175 people surveyed were over 60. Freshness is the selling point, so to eat the crab people come to Fukui. Getting there is the hard part, especially in winter snow. Try it: pick when you’d leave Fukui City by bus.</p>
+          <blockquote><p>“Even when the weather is good at sea, winter snow quickly disables vending.”</p><cite>Fishing cooperative representative</cite></blockquote>
+        </div>
+        <div class="cardp trip">
+          <p class="label">Day trip to Echizen Town by bus</p>
+          <label for="dep" class="note">Leave Fukui City at <b id="deplabel">9:00 AM</b></label>
+          <input type="range" id="dep" min="420" max="810" step="15" value="540">
+          <div class="tripbar" id="tripbar"></div>
+          <p class="tripout" id="tripout"></p>
+          <p class="note" id="tripnote">The ride takes over two hours each way, and the last bus back leaves at 3:45 PM.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="find">
+      <summary><h3>GI works as brand protection, not marketing</h3><b>0<small>extra work, said all 14 vendors and fishers</small></b></summary>
+      <div class="body grid2">
+        <div>
+          <p>When a food company was caught selling counterfeit crab as Echizen crab, GI gave the national fisheries ministry the power to order the false labels removed in autumn 2026. That is what GI does best.</p>
+          <p>Ten vendors and four fishers all said GI adds no work beyond attaching the tag. A cooperative member noted a new focus on freshness since GI, like live-crab tanks on boats.</p>
+          <blockquote><p>“I myself did not place much importance on this GI. The reason is that brands have already been established.”</p><cite>Fisheries researcher</cite></blockquote>
+        </div>
+        <figure>
+          <img src="img/crab-tags-photo.webp" alt="Echizen crabs on a counter, each with a yellow origin tag on a leg" style="border-radius:3px;max-width:380px;width:100%">
+          <figcaption>Echizen crab with yellow origin tags. Photograph by the project team.</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="find">
+      <summary><h3>The ads show the tag but never explain it</h3><b>17 of 18<small>crab infographics showed the yellow tag</small></b></summary>
+      <div class="body">
+        <p>Most crab ads sit in train stations and bus stops. They sell freshness, quality and taste, but almost none explain what GI means or tell the crab’s history. The tourism board told us English-speaking visitors are still at the planning stage. Three of the materials we analyzed:</p>
+        <div class="mats">
+          <div class="cardp"><h4>Land of Food Fukui pamphlet</h4><p><b>On GI</b>The GI tag is shown, but out of focus.</p><p><b>Message</b>Fukui has plenty of good, unique food, most of all crab and rice.</p></div>
+          <div class="cardp"><h4>Echizen-Gani crab flyer</h4><p><b>On GI</b>Shows the GI, IC and Kiwami tags, but misstates what the GI tag means, and never says the Kiwami tag is Echizen-yaki pottery.</p><p><b>Message</b>A little of everything: pottery, crab, onsen and flowers.</p></div>
+          <div class="cardp"><h4>Crab and dinosaur bus</h4><p><b>On GI</b>Not covered.</p><p><b>Message</b>Links crab and dinosaurs, two Fukui icons, into one Fukui story.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="find">
+      <summary><h3>Fukui’s visitors come mostly from East Asia</h3><b>2.8%<small>of Fukui guest-nights are foreign guests</small></b></summary>
+      <div class="body grid2">
+        <div>
+          <p>All six festival vendors we asked said most visitors come from Hong Kong, Taiwan and Korea. Over three festival days we counted only eleven people who didn’t appear to be of Asian descent. Most stakeholders want more international tourists, but the Echizen Town tourism board and a cooperative member worry it would push prices higher.</p>
+          <blockquote><p>“The tourists who are very numerous right now are wealthy people from Hong Kong and Taiwan.”</p><cite>Fisheries researcher</cite></blockquote>
+        </div>
+        <div class="cardp">
+          <p class="label">Fukui international guest-nights, 2025</p>
+          <div class="share"><span style="flex:56.2;background:var(--sea)">East Asia 56.2%</span><span style="flex:36.3;background:var(--steel)">Other 36.3%</span><span style="flex:7.5;background:var(--red)"></span></div>
+          <p class="note"><span style="color:var(--red)">■</span> Americas 7.5%</p>
+          <p class="label" style="margin-top:18px">Share of international guest-nights from Americans</p>
+          <div class="wait" id="amer"></div>
+          <p class="note">Japan Tourism Agency (2026), hotels with 10 or more staff</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap rv">
+    <p class="label">In their words</p>
+    <div class="rowhead">
+      <h2 style="margin:0">Voices from the industry</h2>
+      <div class="arrows"><button class="arrow" data-for="vlist" data-d="-1" aria-label="Previous quote">‹</button><button class="arrow" data-for="vlist" data-d="1" aria-label="Next quote">›</button></div>
+    </div>
+    <div class="chips" id="vchips"></div>
+    <div class="voices" id="vlist" tabindex="0" aria-label="Quotes"></div>
+    <p class="note">Quotes are attributed by role only, as our consent script promised.</p>
+  </div>
+</section>
+
+<section id="recommendations">
+  <div class="wrap">
+    <p class="label">Chapter 5</p>
+    <h2>Three paths for future teams</h2>
+    <p class="lede rv">The catch can’t safely grow, so Fukui needs higher value or new income, and tourism stands out. Open each path for the research questions we’re handing on.</p>
+    <div class="recs rv">
+      <div class="cardp"><p class="label">Marketing</p><h3>Tell the crab’s story</h3><p>Over 90% of prospective visitors to Japan want to see rural regions, but most haven’t picked one. The Imperial crab gift is a story people already love.</p>
+        <details><summary>Questions for future teams</summary><ul><li>Can short-form video like reels and shorts reach younger buyers at home and abroad?</li><li>How do Fukui’s tourism boards see American, European and Australian visitors?</li><li>Would crafts, fishers and nature sites work together on one Fukui portfolio?</li></ul></details></div>
+      <div class="cardp"><p class="label">Transport</p><h3>Make Fukui reachable</h3><p>Our own trips showed how hard the coast is to reach without a car, especially in winter.</p>
+        <details><summary>Questions for future teams</summary><ul><li>How has public transit in Fukui changed in recent years, and who uses it?</li><li>What would tour buses, public buses and taxis each cost and return?</li><li>How do stakeholders keep the crab trade moving through winter storms?</li></ul></details></div>
+      <div class="cardp"><p class="label">Supply</p><h3>Protect the catch</h3><p>Tighter female limits show the population needs care. We suggest scoping to one or two areas.</p>
+        <details><summary>Questions for future teams</summary><ul><li>What natural cycles and rules limit the Echizen crab supply?</li><li>Would fishers and vendors accept aquaculture or stock enhancement?</li><li>How are age, recruitment and foreign workers shaping the fishing workforce?</li></ul></details></div>
+    </div>
+    <div class="grid2 block rv">
+      <div>
+        <blockquote style="margin-top:0"><p>“Where it’s a crab for His Majesty the Emperor… it might be catchy if you focus on that. It’s very popular and easy to understand.”</p><cite>Fishmonger, Nishiki Market, Kyoto</cite></blockquote>
+        <h3>Our deliverable: a Fukui specialties map</h3>
+        <p>Promoting the crab alongside Fukui’s knives, lacquerware and washi paper could draw visitors all year. The Kiwami tag, made of Echizen-yaki pottery, already links the crab with a craft. We extended a prior IQP team’s crafts map so future teams can plan trips and clustering efforts.</p>
+        <p><a href="https://www.google.com/maps/d/viewer?mid=1cXqu5YxNQHh0no9SjciEa7fRXspvQAA">Open the Fukui specialties map</a></p>
+      </div>
+      <figure>
+        <img src="img/specialties-map.webp" alt="Map of Fukui's coast with pins marking regional specialties" style="border-radius:3px">
+        <figcaption>Fukui specialties map, a hand-off for future IQP groups.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <div class="wrap grid2 rv">
+    <div>
+      <p class="label">Chapter 6</p>
+      <h2>A good product isn’t enough</h2>
+      <p class="lede">GI mainly protects the brand, giving international weight to the yellow tag Fukui created more than two decades ago.</p>
+      <p>Tourists rarely ask about the tags, supply is short and prices are high, and views on more tourism are split. In the meantime, local groups can fix errors and outdated transit maps in their materials. Lasting revitalization also needs awareness, easier travel and wider tourism efforts, while keeping the region’s heritage intact.</p>
+    </div>
+    <div class="big" style="align-self:center">
+      <div><b>30</b><span>stakeholders interviewed across Fukui, Kyoto and Osaka</span></div>
+      <div><b>2</b><span>crab festivals, in Echizen Town and Mikuni</span></div>
+      <div><b>30</b><span>marketing materials examined</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap grid2">
+    <div class="rv">
+      <p class="label">Test yourself</p>
+      <h2>Could you spot a real Echizen crab?</h2>
+      <p>Four questions from our research. Tap an answer to check it.</p>
+      <p class="score" id="score" aria-live="polite"></p>
+      <button class="chip" id="qreset" type="button">Start over</button>
+    </div>
+    <div class="quiz rv" id="qz"></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap rv">
+    <p class="label">The team</p>
+    <h2>Who did the work</h2>
+    <div class="team" id="teamlist"></div>
+    <p>Advised by Professor Alex Sphar and Professor Lorraine Higgins of WPI. Sponsored by Professor Andrea Flores Urushima of Fukui Prefectural University, who connected us with stakeholders across the region. We are grateful for translation help from Fukui Prefectural University, and to every interviewee who shared their time.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="kick" style="color:#f1a58c">福井県・越前がに</p>
+    <p>This site adapts <i>Fukui’s Crab Heritage: Trust and Tradition surrounding Echizen Kani</i>, an Interactive Qualifying Project submitted to the faculty of Worcester Polytechnic Institute on December 9, 2026. The full report, references and supplemental materials can be found at <a href="https://eprojects.wpi.edu/">eprojects.wpi.edu</a> by searching its title.</p>
+    <p class="note">Translation used Google Live Translate, ChatGPT and DeepL. Illustrations and charts by the project team.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bars=(el,rows,max,unit='')=>{$(el).innerHTML=rows.map(([g,n,c])=>`<div class="bar ${c||''}"><span>${g}</span><i style="width:${n/max*100}%"></i><span>${n}${unit}</span></div>`).join('')};
+
+  bars('bars',[["Vendor",10,"top"],["Regulator",6],["Fisher",4],["Wholesaler",3],["Restaurant",3],["Tourist",2],["Other",2]],10);
+  bars('prem',[["PDO",20.7,"top"],["PGI",15.1],["MEL",5.3],["MSC",2.2]],22,'%');
+  bars('amer',[["Kyoto",15.1,"top"],["Fukui",7.5,"hot"]],16,'%');
+
+  const tl=[["1511","Earliest references to crab from Echizen."],["1724","Listed among the products of the Echizen Province Fukui Domain."],["1922","Mikuni Port begins gifting its finest catch to the Imperial Family."],["1964","Record catch of 1,091 metric tons.",1],["1979","Overfishing drops the catch to 210 metric tons."],["1997","Yellow tags, a first for any crab brand in Japan."],["2015","The Kiwami tag is created for the very best crab."],["2018","Geographical Indication certification."],["2022","The catch recovers to 414 metric tons.",1],["2026","Corrective orders against counterfeit Echizen crab under GI."]];
+  $('tl').innerHTML=tl.map(([y,t,pk])=>`<div class="cardp${pk?' peak':''}"><b>${y}</b><p>${t}</p></div>`).join('');
+
+  const tags=[
+    {n:"Yellow tag",c:"#f2c418",jp:"越前がに",d:"Every Echizen crab, since 1997",l:["Proves the crab was caught off the Echizen coast and landed in Fukui","Carries the GI mark since 2018","Attached by hand; vendors and fishers told us it is the only extra work GI asks"]},
+    {n:"Kiwami",c:"#8a6a4f",jp:"極",d:"The top grade, since 2015",l:["At least 1.3 kg","Shell at least 14.5 cm wide, claw at least 3 cm","No significant damage and a well-formed shape","The tag itself is Echizen-yaki pottery"]},
+    {n:"Imperial Presentation",c:"#6b4a8c",jp:"献上品質",d:"Purple tag at Mikuni Port",l:["For crab of the quality sent to the Imperial Family","At least 1.1 kg when landed","Mikuni has gifted its finest crab to the Imperial Family since 1922"]}];
+  const showTag=i=>{[...$('tagtabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k==i));const t=tags[i];
+    $('tagpanel').innerHTML=`<div><div class="swatch" style="background:${t.c}"></div><p class="jp">${t.jp}</p></div><div><p class="label">${t.d}</p><h3>${t.n}</h3><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`};
+  $('tagtabs').innerHTML=tags.map((t,i)=>`<button class="chip" role="tab" type="button" data-i="${i}">${t.n}</button>`).join('');
+  $('tagtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTag(+b.dataset.i)});showTag(0);
+
+  const places=[["Echizen Town","Attended the Echizen Crab Festival, toured the Echizen Kani Museum and spoke with fishers, vendors, the town office and the fishing cooperative."],["Mikuni","Attended the Mikuni Crab Festival, interviewed a seafood processor and crab vendors, and talked with visitors."],["Fukui City","Met the Fukui tourism board and collected crab marketing at the station tourism center."],["Kyoto","Interviewed fishmongers at Nishiki Market and a high-end crab restaurant owner, to hear from buyers outside Fukui."],["Osaka","Held interviews outside Fukui to compare how the crab is seen further away."],["Obama","Spoke with stakeholders on the southern Fukui coast."]];
+  const showPlace=i=>{[...$('placetabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k==i));$('placepanel').innerHTML=`<h3>${places[i][0]}</h3><p style="margin:0">${places[i][1]}</p>`};
+  $('placetabs').innerHTML=places.map((p,i)=>`<button class="chip" role="tab" type="button" data-i="${i}">${p[0]}</button>`).join('');
+  $('placetabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPlace(+b.dataset.i)});showPlace(0);
+
+  const V=[["Fishers","In the past, we caught as much as we wanted of everything, but now everyone is thinking about protecting the resources.","Crab fisherman, Echizen"],
+    ["Retail","Having the tag gives customers peace of mind… it makes it easy to decide which house they can trust.","Seafood retailer"],
+    ["Retail","By attaching tags, brand quality goes up… I believe we can contribute to increasing the number of tourists to this area.","Fishmonger, Nishiki Market, Kyoto"],
+    ["Retail","It might be better if you convey how valuable and storied it is.","Fishmonger, Nishiki Market, Kyoto"],
+    ["Retail","The catch changes depending on the weather. It is not simply a matter of quality.","Fishmonger, Nishiki Market, Kyoto"],
+    ["Retail","I don’t think [tourists] know much about it. Many local people know about it.","Crab vendor, Mikuni, on the Imperial crab gift"],
+    ["Retail","If there’s less of it, the price can get higher; it really changes from year to year.","Seafood processor, Mikuni"],
+    ["Retail","No… tagging only.","Seafood processor, Mikuni, on whether GI adds work"],
+    ["Restaurants","Now the price has doubled, or perhaps even tripled, since I first started my restaurant.","Crab restaurant owner, Kyoto"],
+    ["Restaurants","Japanese people also like crab. But only if the price is right.","Crab restaurant owner, Kyoto"],
+    ["Researchers","I myself did not place much importance on this GI. The reason is that brands have already been established.","Fisheries researcher"],
+    ["Researchers","It is fundamentally very important to reduce the catch volume in order to prevent further depletion.","Fishery researcher"],
+    ["Researchers","The tourists who are very numerous right now are wealthy people from Hong Kong and Taiwan.","Fisheries researcher"],
+    ["Officials","Fukui Prefecture was the very first to put tags on Echizen Crabs… and then everyone else followed suit.","Museum representative, Echizen Town"],
+    ["Officials","It’s a tag that’s absolutely necessary when using the name ‘Echizen Crab.’","Echizen Town office employee"],
+    ["Officials","Even when the weather is good at sea, winter snow quickly disables vending.","Fishing cooperative representative"],
+    ["Officials","The tanks for live crab on boats are a new development.","Fishing cooperative member"]];
+  const groups=["All","Fishers","Retail","Restaurants","Researchers","Officials"];
+  const showV=g=>{[...$('vchips').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g));
+    $('vlist').innerHTML=V.filter(v=>g=="All"||v[0]==g).map(v=>`<div class="cardp"><p>“${v[1]}”</p><cite>${v[2]}</cite></div>`).join('');$('vlist').scrollLeft=0};
+  $('vchips').innerHTML=groups.map(g=>`<button class="chip" type="button" data-g="${g}">${g=="Retail"?"Vendors & retail":g}</button>`).join('');
+  $('vchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showV(b.dataset.g)});showV("All");
+
+  document.querySelectorAll('.arrow').forEach(b=>b.addEventListener('click',()=>{const s=$(b.dataset.for),c=s.firstElementChild;if(!c)return;s.scrollBy({left:(c.offsetWidth+14)*+b.dataset.d,behavior:reduce?'auto':'smooth'})}));
+  const P=[[null,"A tagged crab and live translation during an interview at Nishiki Market, Kyoto"],[null,"Visitors and vendor tents at the Echizen Crab Festival, November 2026"],[null,"Team members with a crab fisher at the Echizen Crab Festival"],[null,"Live translation during an interview with a fishmonger at Nishiki Market"],[null,"A fishmonger prepares fish at a stall in Nishiki Market"],[null,"The team on the Shinkansen during the first trip to Fukui"],[null,"A tagged preserved crab at the Echizen Kani Museum"],[null,"An Echizen crab vendor at the crab festival, Echizen Town"]];
+  $('gal').innerHTML=P.map(([src,c])=>`<figure><div class="ph">${src?`<img src="${src}" alt="${c}" loading="lazy">`:'Photo to come'}</div><figcaption>${c}</figcaption></figure>`).join('');
+  if(!P.some(x=>x[0])){$('field').remove();document.querySelector('nav a[href="#field"]').remove()}else
+  $('galnote').textContent=P.some(x=>!x[0])?'Photographs by the project team. Some are still being added.':'Photographs by the project team.';
+  ['tl','vlist','gal'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();const c=$(id).firstElementChild;$(id).scrollBy({left:(c.offsetWidth+14)*(e.key=='ArrowRight'?1:-1),behavior:reduce?'auto':'smooth'})}}));
+
+  const fmt=m=>{const h=Math.floor(m/60),mm=m%60;return `${(h+11)%12+1}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+  const trip=()=>{const d=+$('dep').value,arr=d+120,last=945,stay=last-arr;$('deplabel').textContent=fmt(d);
+    const tot=Math.max(stay,0)+240;
+    $('tripbar').innerHTML=`<span style="flex:120;background:var(--steel)">Bus</span><span style="flex:${Math.max(stay,0)};background:var(--red)">${stay>=60?'In town':''}</span><span style="flex:120;background:var(--steel)">Bus</span>`;
+    $('tripout').textContent=stay>0?`${Math.floor(stay/60)} hr ${stay%60?stay%60+' min ':''}in Echizen Town`:'You’d miss the last bus back';
+    $('tripnote').textContent=stay>0?`Arrive around ${fmt(arr)}, catch the 3:45 PM bus back. That’s over four hours on buses for the trip.`:'You’d arrive after the last bus back leaves at 3:45 PM.'};
+  $('dep').addEventListener('input',trip);trip();
+
+  const Q=[["Which came first?",["The yellow tag","GI certification"],0,"The yellow tag came in 1997, GI in 2018."],
+    ["How much Echizen crab stays inside Fukui?",["About half","About 75%","About 96%"],2,"Only about 4% leaves the prefecture."],
+    ["What is the minimum weight for a Kiwami crab?",["0.8 kg","1.1 kg","1.3 kg"],2,"1.1 kg is the Imperial Presentation tag at Mikuni."],
+    ["What did we find GI mainly does?",["Markets the crab to tourists","Protects the brand from fakes","Raises the catch"],1,"It gave the ministry power to act on counterfeit crab."]];
+  let right=0,done=0;
+  const quiz=()=>{right=0;done=0;$('score').textContent='';$('qz').innerHTML=Q.map(([q,o],i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q}</p>${o.map((x,k)=>`<button type="button" class="opt" data-k="${k}">${x}</button>`).join('')}<div class="fb"></div></div>`).join('')};
+  $('qz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.a)return;const i=+box.dataset.q,k=+b.dataset.k,ok=k==Q[i][2];box.dataset.a=1;
+    box.querySelectorAll('.opt').forEach((x,j)=>{if(j==Q[i][2])x.classList.add('ok');else if(j==k)x.classList.add('no')});
+    box.querySelector('.fb').textContent=(ok?'Right. ':'Not quite. ')+Q[i][3];right+=ok;done++;
+    if(done==Q.length)$('score').textContent=`${right} of ${Q.length}. ${right==Q.length?'You know your crab.':'Scroll up and try again.'}`});
+  $('qreset').addEventListener('click',quiz);quiz();
+
+  // LinkedIn profile links: fill in each person's https://www.linkedin.com/in/... address; the button shows only once one is set.
+  const team=[["Aaryan Panchal","Lead external outreach","Outreach to Japanese stakeholders, visualization, investigation and design","https://www.linkedin.com/in/aaryanpanchal/"],["Ronan Melville","Lead internal communication","Communication with advisors, investigation and research coordination","https://www.linkedin.com/in/ronan-melville-141066239/"],["Gavin Hayes","Project administration","Conceptualization, methodology, investigation and original draft","https://www.linkedin.com/in/gavin-hayes-0987a922b/"],["Joshua Bennett","Methodology","Investigation, methodology, review and editing","https://www.linkedin.com/in/joshua-r-bennett/"],["Simon Dixon","Data curation","Investigation, data curation and writing","https://www.linkedin.com/in/simon-powell-dixon-a09b893a0/"]];
+  const okLi=u=>/^https:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+\/?$/.test(u);
+  const liIcon='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>';
+  $('teamlist').innerHTML=team.map(([n,lead,r,li])=>`<div class="me"><b>${n}</b><em>${lead}</em><span>${r}</span>${okLi(li)?`<a class="li" href="${li}" rel="noopener" aria-label="${n} on LinkedIn">${liIcon}LinkedIn</a>`:''}</div>`).join('');
+
+  const counts=document.querySelectorAll('.count');
+  const run=el=>{const n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1100,1),v=Math.round(n*(1-(1-p)**3));el.textContent=v.toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+    if(el.classList.contains('count')){if(!reduce)run(el)}else if(el.classList.contains('wait'))el.classList.remove('wait');else el.classList.add('in')}),{threshold:.15});
+  counts.forEach(c=>io.observe(c));document.querySelectorAll('.rv,.wait').forEach(el=>io.observe(el));
+  document.querySelectorAll('details.find').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('.wait').forEach(w=>w.classList.remove('wait'))));
+
+  const links=[...document.querySelectorAll('nav a')];
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.hash=='#'+e.target.id;a.classList.toggle('on',on);if(on)a.parentElement.scrollTo({left:a.offsetLeft-60,behavior:'auto'})})}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
