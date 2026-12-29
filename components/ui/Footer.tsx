@@ -30,6 +30,7 @@ export default function Footer() {
           <ul className="space-y-2 text-[var(--color-ink-2)]">
             <li><a href="https://linkedin.com/in/aaryanpanchal" target="_blank" rel="noopener" className="hover:text-[var(--page-ink)]">LinkedIn ↗</a></li>
             <li><Link href="/book/" className="hover:text-[var(--page-ink)]">Book a shoot</Link></li>
+            <li><Link href="/rentals/" className="hover:text-[var(--page-ink)]">Gear rentals</Link></li>
             <li><a href="/play.html" className="hover:text-[var(--page-ink)]">After hours</a></li>
           </ul>
         </nav>
