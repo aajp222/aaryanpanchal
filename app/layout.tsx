@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { fraunces, jetbrains, grotesk } from './fonts';
 import Nav from '@/components/ui/Nav';
 import Footer from '@/components/ui/Footer';
+import OffHome from '@/components/ui/OffHome';
 import Secrets from '@/components/ui/Secrets';
 import LockScript from '@/components/ui/LockScript';
 import LockSync from '@/components/ui/LockSync';
@@ -41,9 +42,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Nav />
+        <OffHome>
+          <Nav />
+        </OffHome>
         <main id="main">{children}</main>
-        <Footer />
+        <OffHome>
+          <Footer />
+        </OffHome>
         <Secrets />
       </body>
     </html>
