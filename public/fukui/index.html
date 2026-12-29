@@ -201,10 +201,18 @@ figcaption{font:13px/1.45 var(--sans);color:var(--soft);margin-top:8px}
 .quiz .fb{font:14px/1.4 var(--sans);color:var(--soft);min-height:20px}
 .score{font:400 28px/1.1 var(--serif);color:var(--navy)}
 
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 28px;margin:20px 0}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 28px;margin:24px 0}
+.team>div{display:flex;flex-direction:column;align-items:flex-start}
+.team .nm{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.team .nm:hover,.team .nm:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.team .nm .lic{display:inline-flex;opacity:.7}.team .nm .lic svg{width:16px;height:16px}
+.team .nm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.team span.lic,.team span.sr{margin:0}
+.team span{margin-bottom:12px}
+.teamhero{max-width:640px;margin:18px auto 0}
 .team div{border-top:1px solid var(--line);padding-top:10px}
 .team b{font:400 21px/1.2 var(--serif);display:block}
-.team em{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#fff;background:var(--red);border-radius:2px;padding:5px 7px;margin:6px 0 4px}
+.team em{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#fff;background:var(--red);border-radius:2px;padding:6px 8px;margin:6px 0 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em}
 .team span{display:block;font:13px/1.45 var(--sans);color:var(--soft)}
 .team .me{border-top:3px double var(--red)}
 .team .me b{color:var(--red)}
@@ -263,10 +271,8 @@ footer .note{color:#c7bfb3}
   <div class="wrap rv">
     <p class="label">Meet the team</p>
     <h2>The five of us behind the project</h2>
-    <div class="grid2" style="align-items:start">
-      <figure><img class="shot" src="img/photo-team-walk.webp" alt="The five team members stepping across stones in a stream"><figcaption>Joshua, Simon, Gavin, Ronan and Aaryan.</figcaption></figure>
-      <div class="team" id="teamlist"></div>
-    </div>
+    <figure class="teamhero"><img class="shot" src="img/photo-team-walk.webp" alt="The five team members stepping across stones in a stream"><figcaption>Joshua, Simon, Gavin, Ronan and Aaryan.</figcaption></figure>
+    <div class="team" id="teamlist"></div>
     <div class="g3 block">
       <figure><img class="shot" src="img/photo-shinkansen-team.webp" alt="Team members on the Shinkansen" loading="lazy"><figcaption>On the Shinkansen for our first trip to Fukui.</figcaption></figure>
       <figure><img class="shot" src="img/photo-team-fisher.webp" alt="The team with a local crab fisher at the Echizen Crab Festival" loading="lazy"><figcaption>With a local crab fisher at the Echizen Crab Festival.</figcaption></figure>
@@ -659,7 +665,7 @@ footer .note{color:#c7bfb3}
   const team=[["Aaryan Panchal","Lead external outreach","Outreach to Japanese stakeholders, visualization, investigation and design","https://www.linkedin.com/in/aaryanpanchal/"],["Ronan Melville","Lead internal communication","Communication with advisors, investigation and research coordination","https://www.linkedin.com/in/ronan-melville-141066239/"],["Gavin Hayes","Project administration","Conceptualization, methodology, investigation and original draft","https://www.linkedin.com/in/gavin-hayes-0987a922b/"],["Joshua Bennett","Methodology","Investigation, methodology, review and editing","https://www.linkedin.com/in/joshua-r-bennett/"],["Simon Dixon","Data curation","Investigation, data curation and writing","https://www.linkedin.com/in/simon-powell-dixon-a09b893a0/"]];
   const okLi=u=>/^https:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+\/?$/.test(u);
   const liIcon='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>';
-  $('teamlist').innerHTML=team.map(([n,lead,r,li])=>`<div class="me"><b>${n}</b><em>${lead}</em><span>${r}</span>${okLi(li)?`<a class="li" href="${li}" rel="noopener" aria-label="${n} on LinkedIn">${liIcon}LinkedIn</a>`:''}</div>`).join('');
+  $('teamlist').innerHTML=team.map(([n,lead,r,li])=>`<div class="me"><b>${okLi(li)?`<a class="nm" href="${li}" rel="noopener" title="${n} on LinkedIn">${n}<span class="lic" aria-hidden="true">${liIcon}</span><span class="sr">on LinkedIn</span></a>`:n}</b><em>${lead}</em><span>${r}</span></div>`).join('');
 
   const counts=document.querySelectorAll('.count');
   const run=el=>{const n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1100,1),v=Math.round(n*(1-(1-p)**3));el.textContent=v.toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
