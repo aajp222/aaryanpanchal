@@ -17,9 +17,11 @@ export default function Walk() {
   useEffect(() => {
     let stop = () => {};
     let gone = false;
-    import('./engine/walk').then(({ start }) => {
-      if (!gone && root.current) stop = start(root.current);
-    });
+    import('./engine/walk')
+      .then(({ start }) => {
+        if (!gone && root.current) stop = start(root.current);
+      })
+      .catch((e) => console.warn('the walk could not start, so the plain sentence stays', e));
     return () => {
       gone = true;
       stop();

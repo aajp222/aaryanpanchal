@@ -1379,7 +1379,7 @@ const church = () =>
       LONG,
       1000,
       (k) => {
-        fillHand(k, '#5d3520', rect(4, 4, LONG - 8, 990), 1, 2);
+        fillHand(k, '#5d3520', rect(-20, 4, LONG + 40, 990), 1, 2);
         for (let r = 0; r < 5; r++)
           for (let i = -10; i <= 10; i++) {
             const x = MID + i * 149,
@@ -1426,7 +1426,7 @@ const temple = () =>
       LONG,
       1000,
       (k) => {
-        fillHand(k, '#efe2c8', rect(4, 4, LONG - 8, 990), 1, 2);
+        fillHand(k, '#efe2c8', rect(-20, 4, LONG + 40, 990), 1, 2);
         k.strokeStyle = '#d3bd94';
         k.lineWidth = 4;
         for (let r = 1; r < 9; r++) {

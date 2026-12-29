@@ -583,3 +583,50 @@
 .walk:not(.ready) :is(#hint, #mail, canvas) {
   visibility: hidden;
 }
+
+/* a phone on its side: smaller words, and the button out of the way */
+@media (max-height: 480px) {
+  .walk .say,
+  .walk .say:is([data-w='crab'], [data-w='build'], [data-w='poem'], [data-w='music'], [data-w='photo']) {
+    font-size: 31px;
+    padding-block: 52px 46px;
+  }
+  .walk .say .a {
+    max-width: 15em;
+  }
+  .walk #hint {
+    padding-bottom: 8px;
+    font-size: 14px;
+  }
+  .walk #hint > span {
+    padding: 5px 12px;
+  }
+  .walk .line {
+    font-size: 27px;
+    top: 54px;
+  }
+  .walk .line.big {
+    font-size: 42px;
+  }
+  .walk .line.low {
+    bottom: 26px;
+  }
+  .walk #onward {
+    left: auto;
+    right: max(5vw, 14px);
+    bottom: 12px;
+    transform: none;
+  }
+  .walk .txt {
+    bottom: 74px;
+  }
+  .walk .txt h2 {
+    font-size: 30px;
+  }
+  .walk .step {
+    bottom: 74px;
+  }
+  .walk #line {
+    padding-block: 2px calc(2px + env(safe-area-inset-bottom));
+  }
+}
