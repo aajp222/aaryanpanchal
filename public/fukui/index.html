@@ -60,10 +60,13 @@ p{margin:0 0 14px;max-width:66ch}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#efe5d8;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+nav{position:fixed;top:12px;left:50%;z-index:20;width:max-content;max-width:calc(100% - 24px);background:rgba(37,66,100,.82);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:#efe5d8;border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);transform:translate(-50%,-140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s}
+nav.show{transform:translate(-50%,0);opacity:1}
+nav .wrap{padding:0 20px!important;max-width:none!important}
+@media (prefers-reduced-motion:reduce){nav{transition:none}}
 nav .wrap{display:flex;gap:4px 22px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav .wrap::-webkit-scrollbar{display:none}
-nav a{color:#d9dfe8;text-decoration:none;font:500 14px/1 var(--sans);padding:16px 0;flex:none;border-bottom:2px solid transparent}
+nav a{color:#d9dfe8;text-decoration:none;font:500 14px/1 var(--sans);padding:13px 0;flex:none;border-bottom:2px solid transparent}
 nav a:hover,nav a.on{color:#fff;border-color:var(--crab)}
 nav .brand{font:15px/1 var(--jp);color:#f1a58c;margin-right:4px;flex:none}
 
@@ -157,9 +160,11 @@ details.find .body{padding:0 0 26px}
 .gal .ph img{width:100%;height:100%;object-fit:cover}
 figure{margin:0}
 .shot{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.22))}
-.chart{background:#efe6da;border-radius:4px;padding:14px 16px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.chart{background:url(img/washi-card.webp) center/100% 100% no-repeat;padding:clamp(22px,4%,36px) clamp(22px,5%,40px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .chart img{width:100%;height:auto;display:block}
 .chart figcaption{color:#5a5248}
+.map img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.hero .label{max-width:46em;margin-left:auto;margin-right:auto;text-align:center}
 .gal .ph:has(img){border:0;background:none}
 .gal .ph img{object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.22))}
 .gal.tall figure{flex:0 0 min(62%,250px)}
@@ -297,8 +302,8 @@ footer .note{color:#c7bfb3}
     </div>
   </div>
   <div class="wrap grid2 block rv">
-    <figure class="chart"><img src="img/map-fukui-echizen.webp" alt="Map of Fukui Prefecture with Echizen Town highlighted on the coast" loading="lazy"><figcaption>Fukui Prefecture, with Echizen Town highlighted.</figcaption></figure>
-    <figure class="chart"><img src="img/map-fishing.webp" alt="Map of the crab fishing grounds off the Echizen coast, with Mikuni, Echizen, Tsuruga and Obama ports" loading="lazy"><figcaption>The Echizen coast crab fishing grounds and the ports that land the catch.</figcaption></figure>
+    <figure class="map"><img src="img/map-fukui-echizen.webp" alt="Map of Fukui Prefecture with Echizen Town highlighted on the coast" loading="lazy"><figcaption>Fukui Prefecture, with Echizen Town highlighted.</figcaption></figure>
+    <figure class="map"><img src="img/map-fishing.webp" alt="Map of the crab fishing grounds off the Echizen coast, with Mikuni, Echizen, Tsuruga and Obama ports" loading="lazy"><figcaption>The Echizen coast crab fishing grounds and the ports that land the catch.</figcaption></figure>
   </div>
 </section>
 
@@ -674,6 +679,9 @@ footer .note{color:#c7bfb3}
   counts.forEach(c=>io.observe(c));document.querySelectorAll('.rv,.wait').forEach(el=>io.observe(el));
   document.querySelectorAll('details.find').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('.wait').forEach(w=>w.classList.remove('wait'))));
 
+  {const nv=document.querySelector('nav'),hero=document.querySelector('.hero');let last=scrollY;
+   const upd=()=>{const y=scrollY,past=y>hero.offsetHeight*.6;if(!past)nv.classList.remove('show');else if(y<last-4)nv.classList.add('show');else if(y>last+8&&!nv.matches(':hover,:focus-within'))nv.classList.remove('show');last=y};
+   addEventListener('scroll',upd,{passive:true});nv.addEventListener('focusin',()=>nv.classList.add('show'));upd()}
   const links=[...document.querySelectorAll('nav a')];
   const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.hash=='#'+e.target.id;a.classList.toggle('on',on);if(on)a.parentElement.scrollTo({left:a.offsetLeft-60,behavior:'auto'})})}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
