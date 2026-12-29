@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         // The after-hours rooms and the raw archive pages are linked, not
         // indexed. Individual writing entries carry their own noindex.
-        disallow: ['/play.html', '/void.html', '/crm.html'],
+        disallow: ['/play.html', '/void.html'],
       },
     ],
     sitemap: 'https://aaryanpanchal.com/sitemap.xml',

@@ -85,8 +85,14 @@ No server, no env vars.
 `/play.html` (Beat Lab, arcade, Darkroom) sits under the same moon as the rest of the
 site; `public/assets/css/play-night.css` is the only thing that makes it look that
 way. `/void.html` is a text terminal, with an `archive` command that queries the
-writing. `/crm.html` is a passcode-gated lead tracker whose data never leaves the
-browser. Those two are plain on purpose.
+writing. It is plain on purpose.
+
+## Panchal
+
+Spelling `panchal` anywhere on the site, or typing it at the first door of the life
+walk, leads to `/panchal`, and from there to a private hub that only Aaryan’s own
+account can open. The hub is not in this repo and neither is anything in it: this
+repo and the site are public, so only the way in lives here (`lib/hub.ts`).
 
 ## Verified
 

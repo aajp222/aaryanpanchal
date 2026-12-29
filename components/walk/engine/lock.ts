@@ -5,6 +5,7 @@
  * somewhere you could have already read it, spelling and capitals don't matter,
  * and nobody stays stuck. It asks once. After that the door stays open.
  */
+import { wayIn } from '@/lib/hub';
 import { LOCK, WorldKey } from '../words';
 
 const KEY = 'walk.door';
@@ -72,6 +73,13 @@ export function createLock(form: HTMLFormElement, signal: AbortSignal, then: { o
         remember();
         gap.blur();
         then.open();
+        return;
+      }
+      if (said === 'panchal') {
+        // his own way in, for a phone with no keyboard to spell it on
+        told.textContent = 'Oh, it’s you.';
+        gap.blur();
+        setTimeout(() => (location.href = wayIn()), 700);
         return;
       }
       form.classList.remove('no');

@@ -40,7 +40,8 @@ daylight after each.
 /becoming          a hallway, one door per chapter
 /becoming/[slug]   20 chapters + 6 side chapters
 /play.html         after hours, under the same moon
-/void.html · /crm.html                                 a terminal, and his own tool
+/void.html         a terminal
+/panchal           the gate to his private hub, which lives somewhere else (lib/hub.ts)
 ```
 
 Content is MDX read at build time, frontmatter validated by Zod

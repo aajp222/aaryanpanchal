@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
+import { wayIn } from '@/lib/hub';
 
 /**
- * The two doors that were already in this site before the rebuild, kept
- * working. Nothing important lives behind either one — the story is in the
- * navigation now, not hidden.
+ * The words that open things. Type one anywhere that isn't a text box.
+ * On a phone, "panchal" also works at the first door of the life walk.
  */
 export default function Secrets() {
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function Secrets() {
       ['36:26', '/becoming/15-flesh/'],
       ['becoming', '/becoming/'],
       ['takethestone', '/becoming/15-flesh/'],
-      ['panchal', '/crm.html'],
+      ['panchal', '/panchal/'],
     ];
     const longest = Math.max(...PHRASES.map(([p]) => p.length));
 
@@ -41,7 +41,7 @@ export default function Secrets() {
       const hit = PHRASES.find(([phrase]) => word.endsWith(phrase));
       if (hit) {
         word = '';
-        location.href = hit[1];
+        location.href = hit[0] === 'panchal' ? wayIn() : hit[1];
       }
     };
 
