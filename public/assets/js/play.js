@@ -83,7 +83,7 @@
     var ctx = cv.getContext('2d'); if (!ctx) return;
     var DPR = Math.min(devicePixelRatio || 1, 2);
     var W = 0, H = 0, ps = [], sparks = [], t = 0;
-    var PAL = ['#9b5cff', '#f08a20', '#5bb0ff', '#ff4fa3'];
+    var PAL = ['#ffd873', '#e84a22', '#8fb0e0', '#f7eed6'];
     var mx = -9999, my = -9999, mdown = false;
     var running = true, visible = true;
 
@@ -98,7 +98,7 @@
         x: Math.random() * W, y: Math.random() * H,
         vx: 0, vy: 0, c: PAL[i % PAL.length], r: 0.8 + Math.random() * 1.5
       });
-      ctx.fillStyle = '#0a0810'; ctx.fillRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
     }
     size(); addEventListener('resize', size);
 
@@ -130,7 +130,8 @@
       requestAnimationFrame(frame);
       if (!running || !visible) return;
       t++;
-      ctx.fillStyle = 'rgba(10,8,16,0.16)'; ctx.fillRect(0, 0, W, H);
+      // trails fade to nothing, so the night behind them shows through
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
 
       var i, p, speed = reduce ? 0.012 : 0.055;
       for (i = 0; i < ps.length; i++) {
@@ -154,7 +155,7 @@
         for (var j = i + 1; j < Math.min(i + 7, ps.length); j++) {
           var q = ps[j], ddx = p.x - q.x, ddy = p.y - q.y, dd = ddx * ddx + ddy * ddy;
           if (dd < 8100) {
-            ctx.strokeStyle = 'rgba(190,170,255,' + (0.16 * (1 - dd / 8100)).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(247,238,214,' + (0.16 * (1 - dd / 8100)).toFixed(3) + ')';
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
@@ -183,10 +184,10 @@
     var scope = seq.querySelector('.seq-scope');
     var STEPS = 16;
     var ROWS = [
-      { name: 'Kick', color: '#f08a20', play: function (t) { sfx.kick(t); } },
-      { name: 'Snare', color: '#ff4fa3', play: function (t) { sfx.snare(t); } },
-      { name: 'Hat', color: '#5bb0ff', play: function (t) { sfx.hat(t); } },
-      { name: 'Bass', color: '#9b5cff', play: function (t, col) { sfx.bass(t, SCALE[(col * 3) % SCALE.length]); } }
+      { name: 'Kick', color: '#e84a22', play: function (t) { sfx.kick(t); } },
+      { name: 'Snare', color: '#ffd873', play: function (t) { sfx.snare(t); } },
+      { name: 'Hat', color: '#8fb0e0', play: function (t) { sfx.hat(t); } },
+      { name: 'Bass', color: '#f7eed6', play: function (t, col) { sfx.bass(t, SCALE[(col * 3) % SCALE.length]); } }
     ];
     var SCALE = [55, 65.41, 73.42, 82.41, 98, 110, 130.81, 146.83]; // A minor pentatonic-ish
     var grid = ROWS.map(function () { return new Array(STEPS).fill(false); });
@@ -272,7 +273,7 @@
       if (!analyser || !sctx) return;
       analyser.getByteTimeDomainData(wave);
       sctx.clearRect(0, 0, sw, sh);
-      sctx.lineWidth = 2.5; sctx.strokeStyle = '#9b5cff'; sctx.beginPath();
+      sctx.lineWidth = 2.5; sctx.strokeStyle = '#ffd873'; sctx.beginPath();
       for (var i = 0; i < wave.length; i += 4) {
         var x = i / wave.length * sw, y = wave[i] / 255 * sh;
         i === 0 ? sctx.moveTo(x, y) : sctx.lineTo(x, y);
@@ -383,45 +384,41 @@
       ctx.save();
       if (shake > 0) { ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= 0.86; }
       var g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0b0a16'); g.addColorStop(1, '#141021');
+      g.addColorStop(0, '#14233b'); g.addColorStop(1, '#2c4f80');
       ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
       // stars
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         s.x -= s.z * 0.7; if (s.x < 0) s.x = W;
-        ctx.globalAlpha = s.z * 0.6; ctx.fillStyle = '#cfc4ff';
+        ctx.globalAlpha = s.z * 0.6; ctx.fillStyle = '#f7eed6';
         ctx.fillRect(s.x, s.y, 1.6, 1.6);
       }
       ctx.globalAlpha = 1;
-      // towers
+      // the posts of red gates
       for (i = 0; i < towers.length; i++) {
         var t2 = towers[i];
-        ctx.fillStyle = '#1d1830';
-        ctx.strokeStyle = 'rgba(155,92,255,.5)'; ctx.lineWidth = 2;
-        rRect(t2.x, -8, t2.w, t2.top + 8, 7); rRect(t2.x, t2.bot, t2.w, H - t2.bot + 8, 7);
-        // windows
-        ctx.fillStyle = 'rgba(240,138,32,.35)';
-        for (var wy = 16; wy < t2.top - 10; wy += 26)
-          for (var wx = t2.x + 12; wx < t2.x + t2.w - 10; wx += 20) ctx.fillRect(wx, wy, 7, 9);
-        for (wy = t2.bot + 14; wy < H - 12; wy += 26)
-          for (wx = t2.x + 12; wx < t2.x + t2.w - 10; wx += 20) ctx.fillRect(wx, wy, 7, 9);
-        // gap beacons
-        ctx.fillStyle = '#9b5cff';
-        ctx.fillRect(t2.x, t2.top - 4, t2.w, 4); ctx.fillRect(t2.x, t2.bot, t2.w, 4);
+        ctx.fillStyle = '#e84a22';
+        ctx.strokeStyle = '#1d0f12'; ctx.lineWidth = 4;
+        rRect(t2.x, -8, t2.w, t2.top + 8, 1); rRect(t2.x, t2.bot, t2.w, H - t2.bot + 8, 1);
+        ctx.fillStyle = '#ac2c14';
+        ctx.fillRect(t2.x + t2.w * 0.68, 0, t2.w * 0.32 - 2, t2.top - 2); ctx.fillRect(t2.x + t2.w * 0.68, t2.bot + 2, t2.w * 0.32 - 2, H - t2.bot);
+        // black feet, and a black cap over the gap
+        ctx.fillStyle = '#1d0f12';
+        ctx.fillRect(t2.x - 5, t2.top - 13, t2.w + 10, 13); ctx.fillRect(t2.x - 5, t2.bot, t2.w + 10, 13);
       }
       // drone
       var d = drone, tilt = clamp(d.vy / 700, -0.4, 0.55);
       ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(tilt);
-      ctx.strokeStyle = '#8b86a0'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#f7eed6'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-16, -6); ctx.lineTo(-26, -12); ctx.moveTo(16, -6); ctx.lineTo(26, -12); ctx.stroke();
       var pl = 10 * Math.abs(Math.sin(prop)); // spinning props
-      ctx.strokeStyle = '#cfc4ff'; ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffd873'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(-26 - pl, -13); ctx.lineTo(-26 + pl, -13); ctx.moveTo(26 - pl, -13); ctx.lineTo(26 + pl, -13); ctx.stroke();
-      ctx.fillStyle = '#e9e8ef';
+      ctx.fillStyle = '#f7eed6';
       ctx.beginPath(); ctx.ellipse(0, 0, 17, 10, 0, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = '#9b5cff';
+      ctx.fillStyle = '#24487f';
       ctx.beginPath(); ctx.ellipse(6, -2, 5, 4, 0, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = '#f08a20'; ctx.fillRect(-19, 7, 4, 3); ctx.fillRect(15, 7, 4, 3);
+      ctx.fillStyle = '#e84a22'; ctx.fillRect(-19, 7, 4, 3); ctx.fillRect(15, 7, 4, 3);
       ctx.restore();
       ctx.restore();
     }
