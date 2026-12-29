@@ -4,8 +4,9 @@
  *
  *  1. EXACT — `private/names.local.txt` lists the real names. It is gitignored,
  *     never committed and never bundled; this script is the only thing that
- *     reads it. Any hit in content/ fails the build. If the file is absent the
- *     check skips with a warning, so the repo still builds for anyone else.
+ *     reads it. Any hit in content/, or in the homepage's words, fails the
+ *     build. If the file is absent the check skips with a warning, so the repo
+ *     still builds for anyone else.
  *
  *  2. HEURISTIC — needs no list at all. Flags capitalised words sitting in the
  *     positions names occupy ("Dear X", "X said", "X's", "with X"), minus an
@@ -20,12 +21,14 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content');
 const LIST = path.join(ROOT, 'private', 'names.local.txt');
+/** Writing that lives outside content/. The homepage tells a life story, so it gets the same check. */
+const ALSO = [path.join(ROOT, 'components', 'walk', 'words.ts')];
 
 const ALLOWED = new Set([
   // Aaryan's own identity — this is his story to tell.
   'Aaryan', 'Panchal',
   // Places, institutions, scripture, and the vocabulary of the story.
-  'India', 'Indian', 'Worcester', 'Massachusetts', 'America', 'American',
+  'India', 'Indian', 'Japan', 'Fukui', 'Worcester', 'Massachusetts', 'America', 'American',
   'WPI', 'EpiSafe', 'SGA', 'GISA', 'WIRE', 'FDA', 'CAD', 'CFD',
   'God', 'Lord', 'Jesus', 'Christ', 'Christian', 'Christianity', 'Catholic',
   'Catholicism', 'Hindu', 'Hinduism', 'Mass', 'Psalm', 'Psalms', 'Ezekiel',
@@ -49,7 +52,7 @@ const ALLOWED = new Set([
 const PATTERNS = [
   { re: /\bDear\s+([A-Z][a-z]{2,})/g, why: 'vocative — "Dear X"' },
   { re: /\b([A-Z][a-z]{2,})\s+(?:said|told|asked|replied|texted|called|wrote)\b/g, why: 'attribution — "X said"' },
-  { re: /\b([A-Z][a-z]{2,})'s\b/g, why: 'possessive — "X\'s"' },
+  { re: /(?<!St\. )\b([A-Z][a-z]{2,})['’]s\b/g, why: 'possessive — "X\'s"' },
   { re: /\b(?:with|to|from|for|about|and)\s+([A-Z][a-z]{2,})\s+(?:was|were|is|had|said|and|,)/g, why: 'named participant' },
 ];
 
@@ -61,7 +64,7 @@ function walk(dir) {
   });
 }
 
-const files = walk(CONTENT);
+const files = [...walk(CONTENT), ...ALSO.filter((f) => fs.existsSync(f))];
 const rel = (f) => path.relative(ROOT, f);
 let failures = 0;
 let warnings = 0;

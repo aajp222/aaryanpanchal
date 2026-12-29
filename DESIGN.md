@@ -31,7 +31,7 @@ daylight after each.
 ## 2. Architecture
 
 ```
-/                  home
+/                  the walk: one sentence, and a road in both directions (§11)
 /work · /work/episafe · /builds · /about · /book       the surface
 /writing           the instrument + the archive
 /writing/[slug]    one piece
@@ -252,3 +252,61 @@ Three decisions worth keeping:
 
 It is a ritual, not security: the text is in the page source either way. That is
 the same honesty the redaction guard is built on — hidden is not private.
+
+---
+
+## 11. The homepage
+
+`/` is one sentence. *It's 2:14 am. I'm Aaryan. I build apps, take photos, write
+poems, make music and once spent a term on crabs.* The time is live and can be
+dragged. The page opens in the middle, with a road in both directions.
+
+**Every phrase is a door.** Tap one and its look grows out of the word and covers
+the screen. All five are made from his own work:
+
+| Phrase | Look | Made from |
+|---|---|---|
+| build apps | a working drawing on indigo | the ink lines of his crab |
+| take photos | Kyoto at night, melting at the edges | his photographs |
+| write poems | black ink on crumpled red paper | his line drawing of the crab |
+| make music | moon over a dark sea, which moves to the song | his Fukui artwork, at night |
+| on crabs | a print: sun, sea, hills and the crab | his Fukui artwork, by day |
+
+**Down is the work.** A tunnel of torii gates with photographs hanging in it. Walk
+up to one and it melts outward until it fills the screen. Turn back and you turn
+round: the poems are on the backs of the gates, as the writing is at Fushimi Inari.
+
+**Up is the life walk.** Days and nights go by and the years count down to a door.
+Behind it is the first thing he remembers. From there you walk forward again, from
+Sughad to Fukui. Three rules hold it together:
+
+- *The gates never stop.* Every memory fades up at the end of a run of them and
+  fades out as the next run closes over it.
+- *One sun follows you.* The same disc is the light behind the first door, the sun
+  over the farmhouse, the real sun in a photo, the moon in a window, and the red
+  sun at the end.
+- *It is a loop.* The last thing in Fukui is a yellow tag. Then the sentence is
+  back, and you know what the tag means.
+
+Photographs are real wherever one exists. Everything else is drawn on the spot and
+"printed" to match his crab: flat colour, a dark line round it, specks of paper
+showing through. Those drawings leave things out on purpose. The doors in the
+hallway carry no numbers, and the phone can't be read.
+
+Every word is in `components/walk/words.ts`, in order, with how many screens of
+scrolling each line stays up. It goes through the same name guard as `content/`.
+
+| Where | What |
+|---|---|
+| `components/walk/words.ts` | all the text, the photo captions, and the timing of the story |
+| `engine/walk.ts` | scrolling, turning round, the sentence, the frame loop |
+| `engine/life.ts` | where each memory starts and how it fades |
+| `engine/gates.ts` | the tunnel and its four skins |
+| `engine/melt.ts` | the photo effect, one fragment shader |
+| `engine/sughad.ts`, `rooms.ts`, `pictures.ts` | the memories themselves |
+| `public/walk/` | photographs and artwork |
+
+It holds up without its tricks. With reduced motion the trips become jumps and
+everything else is a fade. Without WebGL the photos are plain photos. Without
+JavaScript the sentence is a sentence, with ordinary links. The whole story is real
+text in the page, in order, for anyone listening instead of looking.

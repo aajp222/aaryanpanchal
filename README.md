@@ -4,10 +4,10 @@ Personal site for **Aaryan Panchal** — mechanical engineer, founder of **EpiSa
 (an epinephrine auto-injector thin enough to live in a phone case), and
 Co-Marketing Chair of WPI's Student Government.
 
-Two things live here. A bright editorial portfolio, and **Becoming** — a
-twenty-chapter autobiography reached straight from the navigation, about a
-seven-year-old who decided his heart had become stone and everything that
-happened afterwards.
+Three things live here. A homepage that is one long walk through torii gates, the
+work in one direction and a life story in the other. A bright editorial portfolio.
+And **Becoming** — a twenty-chapter autobiography about a seven-year-old who
+decided his heart had become stone and everything that happened afterwards.
 
 > The visual system and the thinking behind it live in **[DESIGN.md](./DESIGN.md)**.
 > How to add writing, and the rules about names, live in **[content/README.md](./content/README.md)**.
@@ -21,6 +21,7 @@ Next.js App Router + TypeScript + Tailwind v4 + MDX, built with `output: 'export
 
 ```
 app/                  routes; app/globals.css is the whole design system
+components/walk/      the homepage; every word on it is in words.ts
 components/ui/        Monument, Ledger, Piece, Redacted, Plate, ChapterShell…
 components/scenes/    one bespoke interaction per chapter
 content/becoming/     the 20 chapters + 6 side chapters (MDX)
@@ -28,6 +29,7 @@ content/writing/      the archive — one file per piece
 lib/palette.ts        the colour arc: every chapter as one setting of one system
 lib/content.ts        build-time content loading, Zod-validated frontmatter
 public/               static assets + the three "after hours" rooms
+public/walk/          photographs and artwork for the homepage
 source-images/        full-resolution originals — never deployed
 scripts/              check-names, images, archive-index
 ```
@@ -51,6 +53,10 @@ No server, no env vars.
 
 ## What's signature here
 
+- **The homepage is one sentence.** Each phrase pours its own look over the screen,
+  all five made from his own drawings and photographs. Scroll down to walk through
+  the work, or up to walk back to the first door and forward through his life. See
+  [DESIGN.md §11](./DESIGN.md).
 - **One dial, twenty-six settings.** Every chapter sets `--chroma` (0 → 1), which
   scales the saturation of the entire chapter. Stone is bright but chromaless;
   Flesh and Becoming are full spectrum. Same stylesheet throughout.
