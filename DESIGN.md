@@ -7,7 +7,8 @@ this is an engineer and builder with an unusually strong creative identity. A
 curious person should be able to spend an hour and come away feeling they know
 how he thinks.
 
-The site does not hide the second thing. **Becoming** is in the navigation.
+The second thing is there for the person who goes looking. **Becoming** is not in
+the menu and nothing announces it. It is behind a yellow tag (§13).
 
 ---
 
@@ -21,7 +22,7 @@ as armour. Fifteen years later he found Ezekiel 36:26: *I will take the heart of
 stone out of your flesh and give you a heart of flesh.* The site is the space
 between those two sentences.
 
-So the whole thing lives in daylight. Black is a text colour here, never a page
+So the long story lives in daylight. Black is a text colour there, never a page
 colour. Two chapters are deliberate exceptions — **Apart** goes to a pale dusk,
 **Psalms** begins at night and arrives at dawn — and the story returns to
 daylight after each.
@@ -32,12 +33,14 @@ daylight after each.
 
 ```
 /                  the walk: one sentence, and a road in both directions (§11)
-/work · /work/episafe · /builds · /about · /book       the surface
-/writing           the instrument + the archive
+/resume · /about · /work · /work/episafe               sheets of paper in the same gates (§12)
+/builds · /book · /rentals
+/writing           the instrument + everything hung up on slips
 /writing/[slug]    one piece
-/becoming          contents of the book
+/becoming          a hallway, one door per chapter
 /becoming/[slug]   20 chapters + 6 side chapters
-/play.html · /void.html · /crm.html                    after hours (dark, on purpose)
+/play.html         after hours, under the same moon
+/void.html · /crm.html                                 a terminal, and his own tool
 ```
 
 Content is MDX read at build time, frontmatter validated by Zod
@@ -73,9 +76,7 @@ contents page shows the arc as a column of swatches, so it is legible at a glanc
 | 13 Still Love · red | 14 Goodbye · rain | 15 Flesh · amber + skin | 16 Ghosts · pale wash |
 | 17 Jealousy · hot vs cool | 18 Trust · steel | 19 Open Hands · sky | 20 Becoming · morning |
 
-Surface pages sit on the same arc (`home`, `work`, `builds`, `writing`, `about`,
-`book`), which is why the site changes colour on every route and still reads as
-one place. Grounds stay near paper; the accent is what moves.
+Only the long story uses the arc. The rest of the site has the five looks (§11).
 
 **Two accent tokens.** `--accent` is tuned for fills, rules and shapes.
 `--accent-ink` is the same hue mixed toward the page ink, for anything that is
@@ -87,14 +88,15 @@ same reason, so they stay legible on a dark chapter without special-casing.
 
 ## 4. Type
 
-- **Fraunces** for display. Chosen for its variable `SOFT` and `WONK` axes, which
-  are driven from the same per-chapter `--becoming` number as the colour. The
-  letterforms are geometric and flat-terminaled in Stone and soft and wonky by
-  Flesh. The typeface performs the transformation.
-- **Paul Grotesk** (already Aaryan's) for navigation, professional pages and
-  chapter body copy. The serif is reserved for monuments, poems and ledgers —
-  that contrast is what makes a poem read as a poem.
-- **JetBrains Mono** for chapter numbers, ledger labels and metadata.
+Seven small files in `components/walk/fonts`, all served from the site itself.
+
+- **Yuji Boku**, brushed, for titles, the lacquered boards, chapter names and the
+  lines that get a whole screen.
+- **Zen Kaku Gothic New** for everything you actually read.
+- **Special Elite**, typed, for verse, wherever verse appears.
+- **Kaisei Tokumin** for dates, numbers and anything under the moon.
+- **Dela Gothic One** for the photo look.
+- **Reenie Beanie**, by hand, for the life walk and for every question on a door.
 
 Scale is storytelling. `<Monument>` gives one sentence a whole viewport where it
 earns it: *I NEEDED GOD.* / *hi.* / *THE LOVE WAS NOT THE PROBLEM.* /
@@ -133,7 +135,7 @@ before the chapter states it.
 | 12 Psalms | `PsalmScroll` | 95 → 151, and the chapter's own ground goes night → dawn as you read. |
 | 17 Jealousy | `SplitPerception` | A divider between what I saw and what I felt. Dragging never changes the facts. |
 | 19 Open Hands | `OpenHand` | Holding does nothing, forever. The page opens when you let go. |
-| /writing | `Instrument` | Press a letter: a shape, a synthesised tone, a poem. The ground takes the key's colour. |
+| /writing | `Instrument` | Press a letter: something from the print floats up, a tone sounds, a poem opens. C is the crab. |
 
 Every scene keeps its content under `prefers-reduced-motion` and is fully
 keyboard-operable — Open Hands takes Space to hold and release, and offers a
@@ -212,7 +214,11 @@ being able to read the graph.
 
 ---
 
-## 10. The gates
+## 10. The locked doors
+
+The contents page is the hallway the life walk starts in, with a door for every
+chapter. Open doors stand ajar, and the light behind each one is that chapter's
+colour. A shut door has a question pinned to it.
 
 Chapters 01–04 are open, because nobody should hit a lock before they are
 invested — by *I NEEDED GOD* at the end of Search, the reader is committed.
@@ -223,8 +229,8 @@ Baptism is deliberately harder: four questions drawn from the whole first half,
 standing in front of the one chapter that is about refusing to treat baptism as
 a transaction. The gate and the chapter argue the same thing.
 
-A locked chapter withholds its **name** as well as its text — contents page,
-chapter navigation, the map, the archive, the browser tab. It shows a redaction
+A locked chapter withholds its **name** as well as its text — the hallway,
+chapter navigation, the map, the browser tab. It shows a redaction
 bar instead, at a fixed width so it cannot leak how long the title is. Both
 states are rendered and CSS chooses, keyed off `data-unlocked` on `<html>`, so
 nothing is ever briefly visible before being masked.
@@ -288,6 +294,15 @@ Sughad to Fukui. Three rules hold it together:
 - *It is a loop.* The last thing in Fukui is a yellow tag. Then the sentence is
   back, and you know what the tag means.
 
+**The first door is shut.** You can walk back through the years to the hallway, but
+the door at the end has a slip pinned to it: a line from one of his poems with a
+word missing. The whole line is painted on the back of a gate below the sentence.
+Each look asks about its own poem, so the answer is always in the gates you came
+from. A wrong guess says where to look and offers to walk you there, the second
+gives the first letter, and the third gives it away. It asks once. While the door is
+shut the page really ends there, so there is nothing to scroll past. The lines are
+in `LOCK` in `words.ts`, and `engine/lock.ts` does the asking.
+
 Photographs are real wherever one exists. Everything else is drawn on the spot and
 "printed" to match his crab: flat colour, a dark line round it, specks of paper
 showing through. Those drawings leave things out on purpose. The doors in the
@@ -304,9 +319,55 @@ scrolling each line stays up. It goes through the same name guard as `content/`.
 | `engine/gates.ts` | the tunnel and its four skins |
 | `engine/melt.ts` | the photo effect, one fragment shader |
 | `engine/sughad.ts`, `rooms.ts`, `pictures.ts` | the memories themselves |
+| `engine/lock.ts` | the question on the first door |
+| `look.css` | lettering, tabs and menu, shared with every other page |
 | `public/walk/` | photographs and artwork |
 
 It holds up without its tricks. With reduced motion the trips become jumps and
 everything else is a fade. Without WebGL the photos are plain photos. Without
 JavaScript the sentence is a sentence, with ordinary links. The whole story is real
 text in the page, in order, for anyone listening instead of looking.
+
+---
+
+## 12. Every other page
+
+Press anything and you stay in the same world. A page takes the look of the phrase
+it belongs to, opens on that picture with its title on strips, and then you walk.
+The gates go by behind, and what the page has to say is on sheets of paper in front
+of them.
+
+| Pages | Look |
+|---|---|
+| Résumé, About | the print, by day |
+| Builds, EpiSafe | the working drawing |
+| Writing, and every piece in it | ink on red paper, or one of his flower photographs |
+| Photos, Gear rentals | Kyoto at night |
+| Work, Becoming, a page that isn't there | the moon |
+
+- *The posts carry names and dates.* At Fushimi Inari each gate says who gave it and
+  when. On the résumé they say where he worked and when.
+- *The menu is the sentence.* The same one as the homepage, at the bottom, with the
+  phrase you are in marked. On a phone it steps aside while you read.
+- *You come out at the sea.* Every page ends past the last gate, with the sun, the
+  crab, and a way to say hi.
+
+`components/inside/Inside.tsx` is the room, `parts.tsx` the pieces a page is made of
+(`Open`, `Sheet`, `End`, `Menu`), `engine.ts` the walk behind it, borrowed from the
+homepage, and `inside.css` how it all looks. A page is ordinary HTML first. Without
+JavaScript the picture stays a picture and the sheets stay sheets.
+
+The builds with no screenshot are drawn in `drawings.tsx` from the real thing: the
+map from the writing itself, the keys that really have a poem behind them, the beat
+the sequencer really opens with. The rental kit in `gear.tsx` is drawn to match the
+crab, until there are photographs of it.
+
+---
+
+## 13. The yellow tag
+
+The life walk ends on a yellow tag and says *now you know where to look*. This is
+where. The crab holds one on the homepage and at the end of every page, and each
+piece of writing that belongs to a chapter has one hanging from it. Press it and it
+says *mera dil patthar ho gaya*, which is the way into Becoming. Nothing explains
+this anywhere on the site, and nothing should.
