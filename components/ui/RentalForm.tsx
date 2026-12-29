@@ -132,23 +132,15 @@ export default function RentalForm() {
     }
   };
 
-  const field =
-    'w-full border-b border-[var(--color-rule)] bg-transparent pb-2 outline-none placeholder:text-[var(--color-ink-4)] focus:border-[var(--accent)]';
-
   if (state === 'sent') {
     return (
-      <div className="rounded-sm border border-[var(--accent-hair)] bg-[var(--accent-wash)] p-8" role="status">
-        <p className="label !text-[var(--accent-ink)]">Signed out</p>
-        <p className="mt-3 font-display text-2xl">You’re on the books, {f.name.split(' ')[0] || 'friend'}.</p>
-        <p className="mt-3 text-[var(--color-ink-2)]">
-          {itemNames.join(', ')} · {f.pickup} → {f.returnBy}.
+      <div className="done" role="status">
+        <p className="big">You’re on the books, {f.name.split(' ')[0] || 'friend'}.</p>
+        <p>
+          {itemNames.join(', ')}. {f.pickup} to {f.returnBy}.
           {SIGNOUT_ENDPOINT ? ' Aaryan has your sign-out.' : ' Send the email that just opened so Aaryan has your sign-out.'}
         </p>
-        <button
-          type="button"
-          onClick={() => { setF(EMPTY); setState('idle'); }}
-          className="label mt-6 border-b border-[var(--accent-hair)] pb-0.5 hover:border-[var(--accent)]"
-        >
+        <button type="button" className="go red" onClick={() => { setF(EMPTY); setState('idle'); }}>
           Sign out something else
         </button>
       </div>
@@ -156,109 +148,83 @@ export default function RentalForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="form">
       <label>
-        <span className="label mb-2 block">Your full name</span>
-        <input value={f.name} onChange={set('name')} className={field} placeholder="First and last name" autoComplete="name" required />
+        <span>Your full name</span>
+        <input value={f.name} onChange={set('name')} placeholder="First and last name" autoComplete="name" required />
       </label>
       <label>
-        <span className="label mb-2 block">Phone or email</span>
-        <input value={f.contact} onChange={set('contact')} className={field} placeholder="So Aaryan can reach you" autoComplete="email" required />
+        <span>Phone or email</span>
+        <input value={f.contact} onChange={set('contact')} placeholder="So Aaryan can reach you" autoComplete="email" required />
       </label>
 
-      <fieldset className="sm:col-span-2">
-        <legend className="label mb-3 block">What you’re borrowing</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {GEAR.map((g) => (
-            <label key={g.id} className="flex cursor-pointer items-center gap-3 border-b border-[var(--color-rule-soft)] pb-2">
-              <input
-                type="checkbox"
-                checked={f.items.includes(g.id)}
-                onChange={() => toggleItem(g.id)}
-                className="h-4 w-4 accent-[var(--accent)]"
-              />
-              <span>{g.name}</span>
-            </label>
-          ))}
-        </div>
+      <fieldset className="wide">
+        <legend>What you’re borrowing</legend>
+        {GEAR.map((g) => (
+          <label key={g.id} className="tick">
+            <input type="checkbox" checked={f.items.includes(g.id)} onChange={() => toggleItem(g.id)} />
+            <span>{g.name}</span>
+          </label>
+        ))}
       </fieldset>
 
       <label>
-        <span className="label mb-2 block">Pickup date</span>
-        <input type="date" value={f.pickup} onChange={set('pickup')} className={field} required />
+        <span>Pickup date</span>
+        <input type="date" value={f.pickup} onChange={set('pickup')} required />
       </label>
       <label>
-        <span className="label mb-2 block">Return by</span>
-        <input type="date" value={f.returnBy} onChange={set('returnBy')} className={field} required />
+        <span>Return by</span>
+        <input type="date" value={f.returnBy} onChange={set('returnBy')} required />
       </label>
-
-      <label className="sm:col-span-2">
-        <span className="label mb-2 block">What it’s for (optional)</span>
-        <input value={f.purpose} onChange={set('purpose')} className={field} placeholder="A trip, a shoot, an event…" />
+      <label className="wide">
+        <span>What it’s for (optional)</span>
+        <input value={f.purpose} onChange={set('purpose')} placeholder="A trip, a shoot, an event…" />
       </label>
-
       <label>
-        <span className="label mb-2 block">Condition at pickup</span>
-        <select value={f.condition} onChange={set('condition')} className={field}>
+        <span>Condition at pickup</span>
+        <select value={f.condition} onChange={set('condition')}>
           {CONDITIONS.map((c) => <option key={c}>{c}</option>)}
         </select>
       </label>
       <label>
-        <span className="label mb-2 block">First time renting?</span>
-        <select value={f.firstRental} onChange={set('firstRental')} className={field}>
+        <span>First time renting?</span>
+        <select value={f.firstRental} onChange={set('firstRental')}>
           <option>Yes</option>
           <option>No</option>
         </select>
       </label>
-      <label className="sm:col-span-2">
-        <span className="label mb-2 block">Anything already scuffed or not working?</span>
+      <label className="wide">
+        <span>Anything already scuffed or not working?</span>
         <textarea
           value={f.conditionNotes}
           onChange={set('conditionNotes')}
           rows={2}
-          className={`${field} resize-none`}
           placeholder="Note it here when you pick up, so it isn’t on you later"
         />
       </label>
 
-      <label className="sm:col-span-2 flex cursor-pointer items-start gap-3">
-        <input
-          type="checkbox"
-          checked={f.agreed}
-          onChange={(e) => setF({ ...f, agreed: e.target.checked })}
-          className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]"
-        />
-        <span className="text-[0.98rem] text-[var(--color-ink-2)]">
+      <label className="tick wide">
+        <input type="checkbox" checked={f.agreed} onChange={(e) => setF({ ...f, agreed: e.target.checked })} />
+        <span>
           I’ve read the rental agreement above and agree to it, including covering repair or replacement if the gear is
           damaged, lost or stolen while I have it.
         </span>
       </label>
-      <label className="sm:col-span-2">
-        <span className="label mb-2 block">Sign by typing your full name</span>
-        <input
-          value={f.signature}
-          onChange={set('signature')}
-          className={`${field} font-display text-2xl italic`}
-          placeholder="Your full name"
-          autoComplete="off"
-        />
+      <label className="wide sign">
+        <span>Sign by typing your full name</span>
+        <input value={f.signature} onChange={set('signature')} autoComplete="off" />
       </label>
 
       {problem && (
-        <p role="alert" className="sm:col-span-2 text-[0.95rem] text-[var(--accent-ink)]">{problem}</p>
+        <p role="alert" className="wide problem">{problem}</p>
       )}
       {state === 'error' && (
-        <p role="alert" className="sm:col-span-2 text-[0.95rem] text-[var(--accent-ink)]">
-          That didn’t go through. <a href={mailto()} className="underline">Send it by email instead.</a>
+        <p role="alert" className="wide problem">
+          That didn’t go through. <a href={mailto()}>Send it by email instead.</a>
         </p>
       )}
-
-      <button
-        type="submit"
-        disabled={state === 'sending'}
-        className="label sm:col-span-2 inline-block w-fit rounded-full bg-[var(--page-ink)] px-6 py-3 !text-[var(--ground)] transition-opacity hover:opacity-80 disabled:opacity-50"
-      >
-        {state === 'sending' ? 'Signing out…' : SIGNOUT_ENDPOINT ? 'Sign it out →' : 'Sign it out by email →'}
+      <button type="submit" disabled={state === 'sending'} className="go red">
+        {state === 'sending' ? 'Signing out…' : SIGNOUT_ENDPOINT ? 'Sign it out' : 'Sign it out by email'}
       </button>
     </form>
   );

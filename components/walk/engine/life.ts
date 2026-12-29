@@ -14,7 +14,7 @@ import { disc, forget, sky, washi } from './art';
 import { board, GAP, slip, tunnel, Writing } from './gates';
 import type { Melt } from './melt';
 import { car, fukui, school } from './pictures';
-import { call, campus, door, page, seatNext, shoes, speech } from './rooms';
+import { call, campus, door, DOORSTEP, page, seatNext, shoes, speech } from './rooms';
 import type { Disc, Scene } from './scene';
 import { aim, blend, c, cam, ghost, grad, H, lim, mix, rgb, sm, slim, vanish, W, window4 } from './stage';
 import { birthday, haircut } from './sughad';
@@ -51,6 +51,7 @@ for (const m of STORY) {
 }
 /** How long the whole walk is. */
 export const LENGTH = end;
+export { DOORSTEP };
 
 /** How visible memory k is. Beside gates it fades with them; otherwise it dissolves straight into the next. */
 function seen(k: number, L: number) {
@@ -208,10 +209,18 @@ type Line = {
 };
 let lines: Line[] = [];
 
+/** Everything after the first door is kept back until it is open, from people listening as well as looking. */
+export function keepBack(root: HTMLElement, shut: boolean) {
+  root.querySelectorAll<HTMLElement>('[data-behind]').forEach((e) => (e.hidden = shut));
+}
 /** Writes the whole story into the page, in order, so it can also simply be read aloud. */
 export function tell(root: HTMLElement) {
   root.innerHTML = '';
   lines = [];
+  const place = (e: HTMLElement, from: number) => {
+    if (from > DOORSTEP) e.dataset.behind = '';
+    root.append(e);
+  };
   const add = (a: number, s: Say) => {
     const p = document.createElement('p');
     p.className = ['line', s.ink === 'dark' && 'dark', s.low && 'low', s.big && 'big', s.pen && 'sr']
@@ -233,7 +242,7 @@ export function tell(root: HTMLElement) {
       i.textContent = s.note;
       p.append(i);
     }
-    root.append(p);
+    place(p, a + s.from);
     if (!s.pen) lines.push({ from: a + s.from, to: a + s.to, el: p, o: 0, dim: !!s.low && s.ink !== 'dark' });
   };
   for (const p of places) {
@@ -245,7 +254,7 @@ export function tell(root: HTMLElement) {
       const q = document.createElement('p');
       q.className = 'sr';
       q.textContent = hung.map((h) => (/[.?!]$/.test(h) ? h : `${h}.`)).join(' ');
-      root.append(q);
+      place(q, p.run.a);
     }
   }
 }

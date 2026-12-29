@@ -29,49 +29,42 @@ export default function BookingForm() {
       ].join('\n')
     )}`;
 
-  const field = 'w-full border-b border-[var(--color-rule)] bg-transparent pb-2 outline-none placeholder:text-[var(--color-ink-4)] focus:border-[var(--accent)]';
-
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-      <label className="sm:col-span-2">
-        <span className="label mb-2 block">What are we shooting?</span>
-        <select value={f.shoot} onChange={set('shoot')} className={field}>
+    <form onSubmit={(e) => e.preventDefault()} className="form">
+      <label className="wide">
+        <span>What are we shooting?</span>
+        <select value={f.shoot} onChange={set('shoot')}>
           {SHOOTS.map((s) => <option key={s}>{s}</option>)}
         </select>
       </label>
-
       <label>
-        <span className="label mb-2 block">Your name</span>
-        <input value={f.name} onChange={set('name')} className={field} placeholder="Name" autoComplete="name" />
+        <span>Your name</span>
+        <input value={f.name} onChange={set('name')} autoComplete="name" />
       </label>
       <label>
-        <span className="label mb-2 block">Email</span>
-        <input type="email" value={f.email} onChange={set('email')} className={field} placeholder="you@example.com" autoComplete="email" />
+        <span>Email</span>
+        <input type="email" value={f.email} onChange={set('email')} placeholder="you@example.com" autoComplete="email" />
       </label>
       <label>
-        <span className="label mb-2 block">Preferred date</span>
-        <input type="date" value={f.date} onChange={set('date')} className={field} />
+        <span>Preferred date</span>
+        <input type="date" value={f.date} onChange={set('date')} />
       </label>
       <label>
-        <span className="label mb-2 block">Location</span>
-        <input value={f.location} onChange={set('location')} className={field} placeholder="Worcester, MA" />
+        <span>Location</span>
+        <input value={f.location} onChange={set('location')} placeholder="Worcester, MA" />
       </label>
-      <label className="sm:col-span-2">
-        <span className="label mb-2 block">Budget range (optional)</span>
-        <select value={f.budget} onChange={set('budget')} className={field}>
+      <label className="wide">
+        <span>Budget range (optional)</span>
+        <select value={f.budget} onChange={set('budget')}>
           {BUDGETS.map((b) => <option key={b}>{b}</option>)}
         </select>
       </label>
-      <label className="sm:col-span-2">
-        <span className="label mb-2 block">Anything else</span>
-        <textarea value={f.notes} onChange={set('notes')} rows={3} className={`${field} resize-none`} placeholder="What's the occasion, what do you need back, when do you need it" />
+      <label className="wide">
+        <span>Anything else</span>
+        <textarea value={f.notes} onChange={set('notes')} rows={3} placeholder="What’s the occasion, what do you need back, when do you need it" />
       </label>
-
-      <a
-        href={href}
-        className="label sm:col-span-2 inline-block w-fit rounded-full bg-[var(--page-ink)] px-6 py-3 !text-[var(--ground)] transition-opacity hover:opacity-80"
-      >
-        Open a pre-filled email →
+      <a href={href} className="go red">
+        Open a pre-filled email
       </a>
     </form>
   );

@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPieces, getPiece, getChapter } from '@/lib/content';
-import PieceToggle from '@/components/ui/PieceToggle';
-import ChapterName from '@/components/ui/ChapterName';
-import Reveal from '@/components/ui/Reveal';
-import { Wrap } from '@/components/ui/Section';
+import { getPieces, getPiece } from '@/lib/content';
+import Inside from '@/components/inside/Inside';
+import { End, Menu, pictureFor, Sheet, Strips, Tabs } from '@/components/inside/parts';
+import Versions, { Verse } from '@/components/inside/Versions';
 
 export function generateStaticParams() {
   return getPieces().map((p) => ({ slug: p.slug }));
@@ -23,89 +21,100 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** Pieces that have one of his photographs behind them, the same pairs as on the homepage. */
+const PHOTO: Record<string, string> = {
+  'love-is-like-a-fart': 'rose',
+  'am-i-full': 'roses',
+  plasticity: 'mum',
+  bookmark: 'white',
+  'pollo-camero': 'yakitori',
+};
+
 export default async function PiecePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const piece = getPiece(slug);
   if (!piece) notFound();
 
-  const all = getPieces();
+  const all = getPieces().sort((a, b) => a.title.localeCompare(b.title));
   const sibling = piece.rawOf ? getPiece(piece.rawOf) : all.find((p) => p.rawOf === piece.slug);
-  const chapter = piece.chapter ? getChapter(piece.chapter) : undefined;
-  const related = piece.related.map((r) => getPiece(r)).filter(Boolean);
+  const next = all[(all.findIndex((p) => p.slug === slug) + 1) % all.length];
+  const related = piece.related.map((r) => getPiece(r)!).filter((r) => r && r.slug !== sibling?.slug);
+  const photo = PHOTO[slug];
+  const picture = photo ? { art: photo, tall: undefined } : pictureFor('poem');
 
   return (
-    <Wrap>
-      <article className="mx-auto max-w-[46rem] py-[clamp(3rem,8vw,6rem)]">
-        <Reveal>
-          <Link href="/writing/" className="label hover:text-[var(--page-ink)]">← Archive</Link>
-          <h1 className="mt-6 font-display text-[clamp(2.2rem,7vw,4.5rem)] leading-[0.95]">{piece.title}</h1>
-        </Reveal>
+    <Inside look="poem" {...picture} inset={Boolean(photo)}>
+      <Tabs />
+      <section className="open piece">
+        <picture className="art">
+          {picture.tall && <source media="(max-aspect-ratio: 1/1)" srcSet={`/walk/${picture.tall}.jpg`} />}
+          <img src={`/walk/${picture.art}.jpg`} alt="" fetchPriority="high" />
+        </picture>
+        <div className="words">
+          <h1>
+            <Strips>{piece.title}</Strips>
+          </h1>
+          {sibling ? (
+            <Versions
+              shaped={piece.state === 'shaped' ? piece.body : sibling.body}
+              raw={piece.state === 'shaped' ? sibling.body : piece.body}
+              first={piece.state}
+            />
+          ) : (
+            <Verse text={piece.body} />
+          )}
+        </div>
+      </section>
 
-        <Reveal delay={120}>
-          <div className="mt-12">
-            {sibling ? (
-              <PieceToggle
-                shapedText={piece.state === 'shaped' ? piece.body : sibling.body}
-                rawText={piece.state === 'shaped' ? sibling.body : piece.body}
-              />
-            ) : (
-              <p className="whitespace-pre-line font-display text-[clamp(1.2rem,2.4vw,1.7rem)] italic leading-[1.5]">
-                {piece.body.trim()}
-              </p>
-            )}
-          </div>
-        </Reveal>
-
-        <Reveal delay={200}>
-          <dl className="mt-16 grid gap-x-8 gap-y-4 border-t border-[var(--color-rule-soft)] pt-6 sm:grid-cols-2">
-            <div>
-              <dt className="label">Kind</dt>
-              <dd className="mt-1">{piece.kind}{piece.version > 1 && ` · take ${piece.version}`}</dd>
-            </div>
-            {piece.date && (
-              <div>
-                <dt className="label">Written</dt>
-                <dd className="mt-1">{piece.date}</dd>
-              </div>
-            )}
-            <div>
-              <dt className="label">Themes</dt>
-              <dd className="mt-1">{piece.themes.join(' · ') || '—'}</dd>
-            </div>
-            {chapter && (
-              <div>
-                <dt className="label">Where it belongs in the story</dt>
-                <dd className="mt-1">
-                  <Link
-                    href={`/becoming/${chapter.slug}/`}
-                    className="border-b border-[var(--accent-hair)] pb-0.5 hover:border-[var(--accent)]"
-                  >
-                    {chapter.number ? `Chapter ${String(chapter.number).padStart(2, '0')} — ` : ''}
-                    <ChapterName slug={chapter.slug} title={chapter.title} /> →
-                  </Link>
-                </dd>
-              </div>
-            )}
-          </dl>
-        </Reveal>
-
-        {related.length > 0 && (
-          <Reveal delay={260}>
-            <div className="mt-12 border-t border-[var(--color-rule-soft)] pt-6">
-              <p className="label mb-3">Related</p>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {related.map((r) => (
-                  <li key={r!.slug}>
-                    <Link href={`/writing/${r!.slug}/`} className="font-display text-xl hover:opacity-60">
-                      {r!.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+      <Sheet posts={piece.themes}>
+        {piece.chapter && (
+          // The yellow tag says where the crab came from. This one says where the poem did.
+          <a className="origin" href={`/becoming/${piece.chapter}/`} aria-label="Where this came from">
+            <img src="/walk/tag.webp" alt="" width={206} height={417} loading="lazy" />
+          </a>
         )}
-      </article>
-    </Wrap>
+        <dl className="facts">
+          <div>
+            <dt>Kind</dt>
+            <dd>
+              {piece.kind}
+              {piece.version > 1 && `, take ${piece.version}`}
+            </dd>
+          </div>
+          {piece.date && piece.date !== 'unknown' && (
+            <div>
+              <dt>Written</dt>
+              <dd>{piece.date}</dd>
+            </div>
+          )}
+          <div>
+            <dt>About</dt>
+            <dd>{piece.themes.join(', ')}</dd>
+          </div>
+          {related.length > 0 && (
+            <div>
+              <dt>Goes with</dt>
+              <dd>
+                {related.map((r, i) => (
+                  <span key={r.slug}>
+                    {i > 0 && ', '}
+                    <a href={`/writing/${r.slug}/`}>{r.title}</a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
+        </dl>
+        <a className="go red" href={`/writing/${next.slug}/`}>
+          Next: {next.title}
+        </a>{' '}
+        <a className="go" href="/writing/">
+          All of them
+        </a>
+      </Sheet>
+
+      <End look="poem" />
+      <Menu at="poem" />
+    </Inside>
   );
 }

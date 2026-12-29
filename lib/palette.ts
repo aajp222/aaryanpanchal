@@ -3,9 +3,7 @@
  *
  * Every chapter is one setting of the same stylesheet. `chroma` scales the
  * saturation of the entire chapter — 0 leaves STONE in bright, chromaless
- * greys; 1 gives FLESH and BECOMING the full spectrum. `becoming` drives the
- * Fraunces SOFT and WONK axes, so the letterforms themselves travel from
- * geometric and flat-terminaled to soft and organic.
+ * greys; 1 gives FLESH and BECOMING the full spectrum.
  *
  * Grounds stay in daylight. Two chapters are deliberate exceptions:
  * APART goes twilight, and PSALMS begins at night and arrives at dawn.
@@ -14,7 +12,7 @@
 export type Palette = {
   /** 0 → 1. Multiplies all chroma in the chapter. */
   chroma: number;
-  /** 0 → 1. Stone to flesh, in the typeface's variable axes. */
+  /** 0 → 1. How far along the way from stone to flesh the chapter is. */
   becoming: number;
   /** OKLCH lightness / chroma / hue for the page ground. */
   ground: [number, number, number];
@@ -41,17 +39,6 @@ const NEUTRAL: Palette = {
 };
 
 export const PALETTE: Record<string, Palette> = {
-  // ── the surface ────────────────────────────────────────────────
-  // Grounds stay close to paper so the site reads as one place; the
-  // accent is what changes, and it changes hard.
-  home:    { chroma: 0.95, becoming: 0.35, ground: [98.2, 0.008, 84], accent: [64, 0.17, 58],  accent2: [56, 0.13, 235], inkHue: 70 },
-  work:    { chroma: 0.95, becoming: 0.2,  ground: [98, 0.007, 235],  accent: [52, 0.15, 248], accent2: [62, 0.15, 42],  inkHue: 240 },
-  builds:  { chroma: 0.95, becoming: 0.45, ground: [98, 0.008, 150],  accent: [52, 0.14, 152], accent2: [64, 0.15, 70],  inkHue: 150 },
-  writing: { chroma: 1,    becoming: 0.75, ground: [98, 0.008, 330],  accent: [55, 0.17, 330], accent2: [70, 0.15, 80],  inkHue: 320 },
-  about:   { chroma: 0.95, becoming: 0.5,  ground: [98.2, 0.01, 55],  accent: [58, 0.16, 38],  accent2: [58, 0.12, 200], inkHue: 55 },
-  book:    { chroma: 0.95, becoming: 0.3,  ground: [98, 0.008, 220],  accent: [56, 0.15, 228], accent2: [68, 0.16, 62],  inkHue: 225 },
-  rentals: { chroma: 0.95, becoming: 0.4,  ground: [98, 0.008, 185],  accent: [56, 0.12, 182], accent2: [70, 0.15, 70],  inkHue: 190 },
-
   // ── the spine ──────────────────────────────────────────────────
   '01-stone':       { chroma: 0,    becoming: 0,    ground: [98.4, 0.004, 95], accent: [52, 0.02, 95],  accent2: [40, 0.02, 95],  inkHue: 95 },
   '02-india':       { chroma: 0.55, becoming: 0.05, ground: [97.2, 0.018, 82], accent: [68, 0.15, 72],  accent2: [58, 0.13, 40],  inkHue: 78 },

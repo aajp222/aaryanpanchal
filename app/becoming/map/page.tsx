@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { buildGraph } from '@/lib/graph';
 import { getChapter, getPiece, getPieces } from '@/lib/content';
 import ConceptMap, { type MapNode, type MapEdge } from '@/components/ui/ConceptMap';
@@ -7,6 +6,7 @@ import Monument from '@/components/ui/Monument';
 import Reveal from '@/components/ui/Reveal';
 import Tinted from '@/components/ui/Tinted';
 import { Wrap } from '@/components/ui/Section';
+import { Tabs } from '@/components/inside/parts';
 
 export const metadata: Metadata = {
   title: 'The Map',
@@ -69,27 +69,32 @@ export default function MapPage() {
 
   return (
     <Tinted palette="20-becoming">
+      <div className="look">
+        <Tabs />
+      </div>
       <Wrap>
-        <header className="py-[clamp(3rem,7vw,5rem)]">
-          <Reveal><p className="label">Becoming</p></Reveal>
-          <Monument size="huge" as="h1" className="mt-4">The Map</Monument>
+        <header className="pb-[clamp(2rem,5vw,4rem)] pt-28">
+          <Monument size="huge" as="h1">The Map</Monument>
           <Reveal delay={160}>
             <p className="measure mt-6 text-[clamp(1.02rem,1.4vw,1.16rem)] text-[var(--color-ink-2)]">
               Not a sitemap — a picture of how these ideas are tangled together. It is built from the
               writing itself rather than drawn by hand, so it redraws every time I add something.
               Which also means it will show me things about myself I didn&#39;t arrange.
             </p>
-            <p className="label mt-6">
-              <Link href="/becoming/" className="hover:text-[var(--page-ink)]">← All chapters</Link>
-              <span className="mx-3 text-[var(--color-ink-4)]">·</span>
-              <Link href="/writing/" className="hover:text-[var(--page-ink)]">The archive →</Link>
-            </p>
           </Reveal>
         </header>
 
-        <section className="pb-[clamp(4rem,9vw,7rem)]">
+        <section className="pb-[clamp(3rem,6vw,5rem)]">
           <ConceptMap nodes={mapNodes} edges={mapEdges} />
         </section>
+        <nav className="chapter-foot look" aria-label="From here">
+          <a className="go" href="/writing/">
+            Everything I’ve written
+          </a>
+          <a className="go" href="/becoming/">
+            All the doors
+          </a>
+        </nav>
       </Wrap>
     </Tinted>
   );

@@ -3,6 +3,7 @@
  *
  *  POEMS    what is painted on the backs of the gates, straight from /writing
  *  WORLDS   the five looks, and the photos that hang along each walk
+ *  LOCK     the question pinned to the first door
  *  STORY    the life walk: what is said, in order, in Aaryan's own words
  *
  * The same rule as the rest of the site applies: nobody else is named.
@@ -328,6 +329,30 @@ export const MENU: [WorldKey, string][] = [
   ['crab', 'on crabs'],
 ];
 
+/**
+ * The first door is shut. Pinned to it is a line from a poem with one word
+ * missing, a different line for each look, and the whole line is always painted
+ * on the back of a gate below the sentence. Capitals and punctuation don't
+ * matter. A wrong guess earns a hint, and the third one gives it away.
+ */
+export const LOCK: Record<
+  WorldKey,
+  {
+    /** The line in POEMS that has the word in it, so a hint can walk you to that gate. */
+    line: string;
+    before: string;
+    after: string;
+    /** Every answer that opens the door. The first one is the word itself. */
+    fits: string[];
+  }
+> = {
+  build: { line: 'it takes a new shape', before: 'it takes a new', after: 'and keeps the load.', fits: ['shape', 'form'] },
+  photo: { line: 'faith is the car starting.', before: 'faith is the car', after: '', fits: ['starting', 'starts', 'start'] },
+  poem: { line: 'on my foot.', before: 'she just puts her head on my', after: 'like a period.', fits: ['foot', 'feet'] },
+  music: { line: 'got chicken,', before: 'got', after: 'that pollo camero', fits: ['chicken', 'pollo'] },
+  crab: { line: 'am i full?', before: 'more. more. more. am i', after: '', fits: ['full'] },
+};
+
 /* ────────────────────────────────────────────────────────────────
    The life walk
    ──────────────────────────────────────────────────────────────── */
@@ -369,7 +394,7 @@ export type Memory = {
 export const STORY: Memory[] = [
   {
     id: 'door',
-    len: 2.4,
+    len: 2.8,
     night: 1,
     say: [
       { from: -0.2, to: 0.6, text: 'I was born around three o’clock in Leominster, Massachusetts.' },
@@ -378,7 +403,7 @@ export const STORY: Memory[] = [
         to: 1.6,
         text: 'My first home was somewhere in the middle of Building C. Ask me for the number and I’ve got nothing.',
       },
-      { from: 2.05, to: 2.75, text: 'When I was about five months old, I went to India with my dadi.', ink: 'dark' },
+      { from: 2.45, to: 3.15, text: 'When I was about five months old, I went to India with my dadi.', ink: 'dark' },
     ],
   },
   {

@@ -1,11 +1,6 @@
 import { paletteFor, paletteVars } from '@/lib/palette';
 
-/**
- * Puts a page inside one of the palette's settings. Same machinery the
- * chapters use — a surface page is simply another position on the arc, which
- * is why the whole site reads as one place despite changing colour on every
- * route.
- */
+/** Puts a page of the long story inside one of the palette's settings, the way a chapter is. */
 export default function Tinted({
   as: Tag = 'div',
   palette,
@@ -13,7 +8,7 @@ export default function Tinted({
   className = '',
 }: {
   as?: 'div' | 'section' | 'article';
-  /** Key into PALETTE — "work", "writing", "01-stone", … */
+  /** Key into PALETTE, "01-stone" and so on. */
   palette: string;
   children: React.ReactNode;
   className?: string;

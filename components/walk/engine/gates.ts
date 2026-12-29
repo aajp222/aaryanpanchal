@@ -170,6 +170,8 @@ const FUSHIMI = {
   blk: [24, 13, 10],
 } as const;
 let far: RGB | undefined;
+/** How big the sun is, for when you come out of the gates. */
+let grown = 1;
 const FUSHIMI_NIGHT = {
   red: [160, 30, 17],
   lit: [226, 66, 34],
@@ -298,7 +300,7 @@ export const SKIN: Record<SkinName, Skin> = {
     back(n, beat) {
       const h = cam.hor,
         v = vanish(),
-        r = Math.min(W, H) * (0.25 + 0.015 * beat),
+        r = Math.min(W, H) * (0.25 + 0.015 * beat) * grown,
         w = Math.max(W * 1.25, 1000);
       sky(n);
       disc(v, h - r * 0.42, r, n);
@@ -318,8 +320,8 @@ export const SKIN: Record<SkinName, Skin> = {
       const d = Math.abs(z - cam.z);
       if (d < 0.5 || d > 27) return;
       const far = blend([222, 214, 198], [48, 74, 108], n),
-        xw = (d * W) / (2 * F) + 1.2,
-        m = 30,
+        xw = (d * (W / 2 + Math.abs(cam.off))) / F + 1.2,
+        m = cam.off ? 46 : 30,
         f = sm((d - 3) / 24) * 0.75,
         up: [number, number, number][] = [],
         lift = 1 + beat * 1.6;
@@ -388,7 +390,7 @@ export const SKIN: Record<SkinName, Skin> = {
         v = vanish(),
         p = pic('red-paper.jpg'),
         coin = pic('coin.webp'),
-        r = Math.min(W, H) * 0.21;
+        r = Math.min(W, H) * 0.21 * grown;
       c.fillStyle = '#c93a1b';
       c.fillRect(0, 0, W, H);
       if (p) cover(p);
@@ -453,7 +455,7 @@ export const SKIN: Record<SkinName, Skin> = {
         c.lineTo(W, y);
       }
       c.stroke();
-      const r = Math.min(W, H) * 0.2,
+      const r = Math.min(W, H) * 0.2 * grown,
         y = h - r * 0.5;
       c.strokeStyle = '#f7eed6cc';
       c.lineWidth = 2;
@@ -624,6 +626,10 @@ export type TunnelOptions = {
   bare?: boolean;
   /** What far-off gates fade into, when it isn't the skin's own background. */
   haze?: RGB;
+  /** 1 is the sun at the end of the path. More, and it grows. */
+  sun?: number;
+  /** Open water past the last gate, in gate-lengths. */
+  open?: number;
   /** What is painted on the back of gate i. */
   say?: (i: number) => Writing;
   /** Called for each gate, far to near, to hang something from it. */
@@ -639,9 +645,10 @@ export function tunnel(name: SkinName, i0: number, i1: number, o: TunnelOptions 
     near = Math.floor(cam.z / GAP),
     dir = cs >= 0 ? 1 : -1;
   far = o.haze;
+  grown = o.sun || 1;
   if (!o.bare) k.back(n, beat);
   const ids: number[] = [];
-  for (let i = Math.max(i0, near - 29); i <= Math.min(i1, near + 29); i++) ids.push(i);
+  for (let i = Math.max(i0 - (o.open || 0), near - 29); i <= Math.min(i1, near + 29); i++) ids.push(i);
   ids.sort((p, q) => Math.abs(q * GAP - cam.z) - Math.abs(p * GAP - cam.z));
   for (const i of ids) {
     const z = i * GAP;
@@ -650,8 +657,8 @@ export function tunnel(name: SkinName, i0: number, i1: number, o: TunnelOptions 
       t = lim((dist - 1.5) / 22, 0, 1),
       front = cam.z < z,
       g: Gate = { i, z, dist, front, zf: front ? z : z + PD, fog: t * t * (3 - 2 * t) * 0.92 };
-    k.gate(g, n);
-    if (!front && !turning && dist < 9 && o.say) {
+    if (i >= i0) k.gate(g, n);
+    if (i >= i0 && !front && !turning && dist < 9 && o.say) {
       const w = o.say(i);
       if (w) for (const s of [-1, 1]) down(s * HW, g.zf, s < 0 ? w.line : w.title, k.font(), k.ink(n), k.em);
     }

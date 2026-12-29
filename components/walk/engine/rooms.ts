@@ -51,13 +51,18 @@ const unit = () => Math.min(W, H * 0.62);
 /* ── 01 the first door ────────────────────────────────────────── */
 
 const END = 15;
+/** Where you stop in front of the first door, in screens from the start of the hallway. */
+export const DOORSTEP = 1.66;
 export const door: Scene = {
-  disc: (v, len) => [W / 2, H * 0.4, Math.min(W, H) * mix(0.06, 0.3, sm((v - 1.2) / (len - 1.2))), 1],
+  disc: (v, len) => [W / 2, H * 0.4, Math.min(W, H) * mix(0.06, 0.3, sm((v - DOORSTEP) / (len - DOORSTEP))), 1],
   draw(v, len, sun) {
     const X = 1.22,
       Y = 2.55,
-      open = sm((v - 1.05) / 0.85),
-      z = mix(0, 13.4, sm((v + 0.25) / (len + 0.35)));
+      open = sm((v - DOORSTEP - 0.04) / 0.72),
+      z =
+        v < DOORSTEP
+          ? mix(0, 12.3, sm((v + 0.25) / (DOORSTEP + 0.25)))
+          : mix(12.3, 14.3, sm((v - DOORSTEP) / (len - DOORSTEP)));
     cam.x = 0.04 * Math.sin(v * 3);
     cam.y = 0.66;
     cam.z = z;

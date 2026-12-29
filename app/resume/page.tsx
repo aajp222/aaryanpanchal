@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import Monument from '@/components/ui/Monument';
-import Reveal from '@/components/ui/Reveal';
-import Tinted from '@/components/ui/Tinted';
-import { Wrap } from '@/components/ui/Section';
+import Inside from '@/components/inside/Inside';
+import { End, Menu, Open, pictureFor, Sheet, Tabs } from '@/components/inside/parts';
 
 export const metadata: Metadata = {
   title: 'Résumé',
@@ -18,7 +16,14 @@ const SKILLS: [string, string][] = [
   ['Software & Electronics', 'Python, Swift/SwiftUI, JavaScript, Bluetooth LE, Arduino, Raspberry Pi'],
 ];
 
-type Role = { title: string; org: string; when: string; bullets?: string[] };
+type Role = {
+  title: string;
+  org: string;
+  when: string;
+  bullets?: string[];
+  /** One page on this site that says more. */
+  more?: [href: string, label: string];
+};
 
 const ENGINEERING: Role[] = [
   {
@@ -31,6 +36,7 @@ const ENGINEERING: Role[] = [
       "Implemented recorded phone alerts to saved emergency contacts, sharing the user's location and notifying them that epinephrine has been used.",
       'Won the WIRE Group Award at WPI i3 Lab Demo Day (Sept 2025), earning a chance to pitch to the investor group.',
     ],
+    more: ['/work/episafe/', 'Read the case study'],
   },
   {
     title: 'Welding Engineering Intern',
@@ -50,6 +56,7 @@ const PROJECTS: Role[] = [
     bullets: [
       'Researching the role of seafood certification in Fukui, Japan for Fukui Prefectural University; facilitating team meetings and planning stakeholder interviews.',
     ],
+    more: ['/fukui/', 'See the project'],
   },
   {
     title: 'Project Lead',
@@ -91,106 +98,92 @@ const LEADERSHIP: Role[] = [
   },
 ];
 
-function Section({ label, roles }: { label: string; roles: Role[] }) {
-  return (
-    <section className="mt-[clamp(2.5rem,5vw,4rem)]">
-      <h2 className="label border-t border-[var(--color-rule)] pt-4">{label}</h2>
-      {roles.map((r, i) => (
-        <Reveal key={r.org} delay={Math.min(i * 60, 200)}>
-          <div className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-[1fr_auto] sm:items-baseline">
-            <h3 className="font-display text-[clamp(1.3rem,2.6vw,1.8rem)] leading-tight">
-              {r.title} <span className="text-[var(--color-ink-3)]">·</span>{' '}
-              <span className="italic">{r.org}</span>
-            </h3>
-            <p className="label tabular-nums sm:text-right">{r.when}</p>
-          </div>
-          {r.bullets && (
-            <ul className="measure mt-3 space-y-2">
-              {r.bullets.map((b) => (
-                <li key={b} className="flex gap-3 text-[var(--color-ink-2)]">
-                  <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-[var(--accent)]" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Reveal>
-      ))}
-    </section>
-  );
+function Roles({ roles }: { roles: Role[] }) {
+  return roles.map((r) => (
+    <article key={r.org} className="role">
+      <p className="when">{r.when}</p>
+      <div>
+        <h3>{r.title}</h3>
+        <p className="org">{r.org}</p>
+        {r.bullets && (
+          <ul>
+            {r.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        )}
+        {r.more && (
+          <a className="more" href={r.more[0]}>
+            {r.more[1]}
+          </a>
+        )}
+      </div>
+    </article>
+  ));
 }
 
+/** What the gates beside a sheet say, the way the real ones carry a company's name and a date. */
+const posts = (roles: Role[]) => roles.flatMap((r) => [r.org, r.when]);
+
 export default function ResumePage() {
+  const picture = pictureFor('crab');
   return (
-    <Tinted palette="work">
-      <Wrap>
-        <header className="py-[clamp(3rem,7vw,5rem)]">
-          <Reveal><p className="label">Résumé</p></Reveal>
-          <Monument size="huge" as="h1" className="mt-4">Aaryan Panchal</Monument>
-          <Reveal delay={140}>
-            <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[var(--color-ink-2)]">
-              <a href="mailto:aaryanpanchal@icloud.com" className="border-b border-[var(--accent-hair)] pb-0.5 hover:border-[var(--accent)]">
-                aaryanpanchal@icloud.com
-              </a>
-              <a href="https://linkedin.com/in/aaryanpanchal" target="_blank" rel="noopener" className="hover:text-[var(--page-ink)]">LinkedIn ↗</a>
-              <a href="https://episafe.co" target="_blank" rel="noopener" className="hover:text-[var(--page-ink)]">episafe.co ↗</a>
-              <span className="text-[var(--color-ink-3)]">Worcester, MA</span>
-            </p>
-            <p className="mt-8">
-              <a
-                href={PDF}
-                className="label inline-block rounded-full bg-[var(--page-ink)] px-6 py-3 !text-[var(--ground)] transition-opacity hover:opacity-80"
-                download
-              >
-                Download the PDF ↓
-              </a>
-            </p>
-          </Reveal>
-        </header>
+    <Inside look="crab" {...picture}>
+      <Tabs at="resume" />
+      <Open
+        {...picture}
+        title="Aaryan Panchal"
+        lead="Mechanical engineering at WPI. Founder and CEO of EpiSafe. Worcester, MA."
+      >
+        <a className="go red" href={PDF} download>
+          Download the PDF
+        </a>
+        <a className="go" href="https://linkedin.com/in/aaryanpanchal" target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+        <a className="go" href="https://episafe.co" target="_blank" rel="noopener">
+          episafe.co
+        </a>
+      </Open>
 
-        <div className="pb-[clamp(4rem,9vw,7rem)]">
-          <section>
-            <h2 className="label border-t border-[var(--color-rule)] pt-4">Education</h2>
-            <Reveal>
-              <div className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-[1fr_auto] sm:items-baseline">
-                <h3 className="font-display text-[clamp(1.3rem,2.6vw,1.8rem)] leading-tight">
-                  Worcester Polytechnic Institute
-                </h3>
-                <p className="label tabular-nums sm:text-right">Worcester, MA</p>
-              </div>
-              <dl className="measure mt-3 space-y-1 text-[var(--color-ink-2)]">
-                <div className="flex justify-between gap-6">
-                  <dt>M.S. Mechanical Engineering</dt>
-                  <dd className="label tabular-nums shrink-0">May 2029</dd>
-                </div>
-                <div className="flex justify-between gap-6">
-                  <dt>B.S. Mechanical Engineering</dt>
-                  <dd className="label tabular-nums shrink-0">May 2028</dd>
-                </div>
-              </dl>
-              <p className="measure mt-3 text-[0.95rem] text-[var(--color-ink-3)]">
-                Relevant coursework: Continuum Mechanics (graduate), Heat Transfer, Stress Analysis.
-              </p>
-            </Reveal>
-          </section>
+      <Sheet board="School" posts={['Worcester Polytechnic', 'M.S. May 2029', 'B.S. May 2028']}>
+        <article className="role">
+          <p className="when">May 2028 and 2029</p>
+          <div>
+            <h3>Worcester Polytechnic Institute</h3>
+            <p className="org">Worcester, MA</p>
+            <ul>
+              <li>B.S. Mechanical Engineering, May 2028</li>
+              <li>M.S. Mechanical Engineering, May 2029</li>
+              <li>Relevant coursework: Continuum Mechanics (graduate), Heat Transfer, Stress Analysis.</li>
+            </ul>
+          </div>
+        </article>
+      </Sheet>
 
-          <section className="mt-[clamp(2.5rem,5vw,4rem)]">
-            <h2 className="label border-t border-[var(--color-rule)] pt-4">Technical skills</h2>
-            <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-[13rem_1fr]">
-              {SKILLS.map(([k, v]) => (
-                <Reveal key={k} as="div" className="contents">
-                  <dt className="label">{k}</dt>
-                  <dd className="text-[var(--color-ink-2)]">{v}</dd>
-                </Reveal>
-              ))}
-            </dl>
-          </section>
+      <Sheet board="Skills" posts={SKILLS.map(([k]) => k)}>
+        <dl className="pairs">
+          {SKILLS.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </Sheet>
 
-          <Section label="Engineering experience" roles={ENGINEERING} />
-          <Section label="Projects" roles={PROJECTS} />
-          <Section label="Leadership & additional experience" roles={LEADERSHIP} />
-        </div>
-      </Wrap>
-    </Tinted>
+      <Sheet board="Engineering" posts={posts(ENGINEERING)}>
+        <Roles roles={ENGINEERING} />
+      </Sheet>
+      <Sheet board="Projects" posts={posts(PROJECTS)}>
+        <Roles roles={PROJECTS} />
+      </Sheet>
+      <Sheet board="Leadership and more" posts={posts(LEADERSHIP)}>
+        <Roles roles={LEADERSHIP} />
+      </Sheet>
+
+      <End look="crab" />
+      <Menu />
+    </Inside>
   );
 }

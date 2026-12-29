@@ -1,42 +1,7 @@
-/* The homepage. Everything is scoped to .walk, so no other page is touched. */
+/* The homepage. Everything is scoped to .walk, so no other page is touched. What it shares with them is in look.css. */
 
 .walk {
-  --paper: #fbf6e8;
-  --ink: #1d0f12;
-  position: relative;
   color: #fff;
-  font:
-    500 17px/1.5 var(--f-body),
-    'Hiragino Sans',
-    system-ui,
-    sans-serif;
-}
-.walk *,
-.walk *::before {
-  box-sizing: border-box;
-  min-width: 0;
-}
-.walk :is(h1, h2, p) {
-  margin: 0;
-  font-weight: 400;
-  letter-spacing: normal;
-  font-variation-settings: normal;
-}
-.walk a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.walk button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-.walk :focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-  border-radius: 0;
-  box-shadow: 0 0 0 6px #1d0f12;
 }
 .walk canvas {
   position: fixed;
@@ -57,14 +22,6 @@
 .walk #road {
   position: relative;
   z-index: 2;
-}
-.walk .sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* ── the sentence, also used small as the menu ── */
@@ -112,19 +69,7 @@
   touch-action: pan-y;
   font-variant-numeric: tabular-nums;
 }
-.walk .nb {
-  white-space: nowrap;
-}
-
-/* ── how letters look in each world ── */
-.walk .b {
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.walk [data-w='crab'] .a {
-  font-family: var(--f-brush), 'Hiragino Mincho ProN', serif;
-  color: var(--ink);
-}
+/* ── the sentence in each look ── */
 .walk .say[data-w='crab'] {
   line-height: 1.44;
 }
@@ -133,53 +78,16 @@
   font-weight: 700;
   font-size: 0.9em;
 }
-.walk [data-w='crab'] .b {
-  background: var(--paper);
-  padding: 0.02em 0.24em 0.1em;
-}
-.walk [data-w='photo'] .a {
-  font-family: var(--f-heavy), 'Arial Black', sans-serif;
-  text-shadow:
-    0 2px 3px #000,
-    0 0 24px #000,
-    0 0 60px #000;
-}
 .walk .say[data-w='photo'] {
   font-size: clamp(31px, 5.3vw, 74px);
-}
-.walk [data-w='build'] .a {
-  font-family: var(--f-body), system-ui, sans-serif;
-  font-weight: 700;
-  color: #f7eed6;
 }
 .walk .say[data-w='build'] {
   font-size: clamp(31px, 4.9vw, 70px);
   line-height: 1.52;
 }
-.walk [data-w='build'] .b {
-  background: #1d3f73;
-  border: 0.028em solid #f7eed6;
-  padding: 0.06em 0.26em 0.1em;
-}
-.walk [data-w='poem'] .a {
-  font-family: var(--f-typed), 'Courier New', monospace;
-  color: var(--ink);
-}
 .walk .say[data-w='poem'] {
   font-size: clamp(30px, 5.1vw, 72px);
   line-height: 1.5;
-}
-.walk [data-w='poem'] .b {
-  background: #ffc93a;
-  padding: 0.16em 0.28em 0.02em;
-}
-.walk [data-w='music'] .a {
-  font-family: var(--f-serif), serif;
-  font-weight: 700;
-  color: #ffd873;
-  text-shadow:
-    0 2px 0 #0c1628,
-    0 0 26px #0c1628;
 }
 .walk .say[data-w='music'] {
   font-size: clamp(32px, 5.6vw, 78px);
@@ -215,33 +123,11 @@
   background: var(--paper);
   color: var(--ink);
 }
-.walk #top {
-  position: fixed;
-  z-index: 6;
-  inset: 0 0 auto;
-  display: flex;
-  gap: 4px;
-  padding: 6px max(5vw, 14px);
-  pointer-events: none;
-  font-weight: 700;
-  font-size: 16px;
-}
-.walk #top > * {
-  pointer-events: auto;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  text-decoration: none;
-}
-.walk :is(#top > *, #onward, .go):hover {
-  background: #c9371b;
+/* ── the tabs ── */
+.walk #onward:hover {
+  background: var(--red);
   color: #fff;
 }
-.walk #top [hidden],
 .walk #onward[hidden] {
   display: none;
 }
@@ -343,22 +229,6 @@
 .walk .txt :is(a, button) {
   pointer-events: auto;
 }
-.walk .go {
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-  margin-top: 14px;
-  margin-right: 8px;
-  padding: 0 18px;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font:
-    700 16px/1 var(--f-body),
-    system-ui,
-    sans-serif;
-  text-decoration: none;
-}
 .walk .step {
   position: absolute;
   right: max(5vw, 20px);
@@ -396,17 +266,8 @@
   }
 }
 
+/* ── the menu waits until you have started walking ── */
 .walk #line {
-  position: fixed;
-  z-index: 4;
-  inset: auto 0 0;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 8px max(5vw, 16px) calc(8px + env(safe-area-inset-bottom));
-  font:
-    500 16px/36px var(--f-body),
-    system-ui,
-    sans-serif;
   transform: translateY(102%);
   visibility: hidden;
   transition:
@@ -418,40 +279,9 @@
   visibility: visible;
   transition: transform 0.35s;
 }
-.walk #line button {
-  border: 0;
-  background: none;
-  padding: 10px 1px;
-  margin: -10px 0;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  line-height: inherit;
-}
-.walk #line [aria-current='true'] {
-  text-decoration: none;
-}
-.walk #line [aria-current='true'] span {
-  background: #c9371b;
-  color: #fff;
-  padding: 4px 7px;
-}
-.walk #line .n {
-  display: none;
-}
 @media (max-width: 700px) {
   .walk #hint > span {
     width: min-content;
-  }
-  .walk #line .w {
-    display: none;
-  }
-  .walk #line .n {
-    display: inline;
-  }
-  .walk #line {
-    line-height: 38px;
-    text-align: center;
   }
 }
 
@@ -575,6 +405,113 @@
   font-size: 0.55em;
 }
 
+/* the yellow tag on the crab's claw. It looks like part of the picture because it is. */
+.walk #spot {
+  position: fixed;
+  z-index: 2; /* under the words, so it never gets in the way of a phrase */
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.walk #spot[hidden] {
+  display: none;
+}
+.walk #deep.dark {
+  z-index: 8;
+  background: #0b0712ee;
+  cursor: pointer;
+}
+
+/* ── the first door is shut, and this is pinned to it ── */
+.walk #lock {
+  position: fixed;
+  outline: 1px solid #0000; /* smooths the tilted edges in Safari */
+  z-index: 5;
+  left: 50%;
+  top: 46%;
+  width: min(430px, calc(100vw - 44px));
+  padding: 36px 26px 26px;
+  text-align: center;
+  background: linear-gradient(#c2331c 12px, #0000 0), var(--paper);
+  color: var(--ink);
+  transform: translate(-50%, -46%) rotate(-1.4deg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s,
+    visibility 0s 0.5s;
+}
+.walk #lock[hidden] {
+  display: none;
+}
+.walk #lock.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s;
+}
+.walk #lock.no {
+  animation: rattle 0.42s;
+}
+@keyframes rattle {
+  20%,
+  60% {
+    transform: translate(calc(-50% - 9px), -46%) rotate(-2.6deg);
+  }
+  40%,
+  80% {
+    transform: translate(calc(-50% + 9px), -46%) rotate(0.4deg);
+  }
+}
+.walk #ask {
+  font: 400 clamp(37px, 3.4vw, 46px) / 1.08 var(--f-pen), 'Bradley Hand', cursive;
+  color: #20325e;
+  text-wrap: balance;
+}
+.walk #ask input {
+  width: 4.6em;
+  height: 1.1em;
+  padding: 0;
+  font: inherit;
+  color: #c2331c;
+  text-align: center;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid #20325e;
+  border-radius: 0;
+}
+.walk #ask input:focus {
+  outline: none;
+  box-shadow: none;
+  border-bottom: 5px solid #c2331c;
+}
+.walk #told {
+  margin-top: 16px;
+  text-wrap: balance;
+}
+.walk #lock button {
+  min-height: 46px;
+  margin: 18px 2px 0;
+  padding: 0 20px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.walk #lock button:hover {
+  background: var(--red);
+}
+.walk #seek[hidden] {
+  display: none;
+}
+.walk #lock #seek:not(:hover) {
+  background: #e5dcc4;
+  color: var(--ink);
+}
+.walk #onward.high {
+  bottom: 112px;
+}
+
 /* before the engine starts, and without JavaScript: just the sentence, on paper */
 .walk:not(.ready) {
   min-height: 100vh;
@@ -617,6 +554,26 @@
     bottom: 12px;
     transform: none;
   }
+  .walk #onward.high {
+    bottom: 76px;
+  }
+  .walk #lock {
+    top: 50%;
+    width: min(560px, calc(100vw - 260px));
+    padding: 24px 18px 14px;
+  }
+  .walk #ask {
+    font-size: 30px;
+  }
+  .walk #told {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .walk #lock button {
+    margin-top: 8px;
+    min-height: 40px;
+  }
   .walk .txt {
     bottom: 74px;
   }
@@ -625,8 +582,5 @@
   }
   .walk .step {
     bottom: 74px;
-  }
-  .walk #line {
-    padding-block: 2px calc(2px + env(safe-area-inset-bottom));
   }
 }

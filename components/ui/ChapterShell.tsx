@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { paletteFor, paletteVars } from '@/lib/palette';
 import { neighbours, type Chapter } from '@/lib/content';
 import { RedactionNote } from './Redacted';
@@ -6,6 +5,7 @@ import ChapterGate, { type GateQuestion } from './ChapterGate';
 import ChapterName from './ChapterName';
 import ReadingProgress from './ReadingProgress';
 import Reveal from './Reveal';
+import { Tabs } from '../inside/parts';
 import { Wrap } from './Section';
 
 export default function ChapterShell({
@@ -20,22 +20,18 @@ export default function ChapterShell({
 }) {
   const palette = paletteFor(chapter.slug);
   const { prev, next } = neighbours(chapter.slug);
-  const n = chapter.number ? String(chapter.number).padStart(2, '0') : '—';
+  const n = chapter.number;
 
   return (
     <div className="chapter" style={paletteVars(palette)}>
-      {gate && (
-        <div className="chapter-gate">
-          <Wrap>
-            <ChapterGate
-              slug={gate.slug}
-              from={gate.from}
-              questions={gate.questions}
-              number={chapter.number}
-            />
-          </Wrap>
-        </div>
-      )}
+      <div className="look">
+        <Tabs />
+        {gate && (
+          <div className="chapter-gate">
+            <ChapterGate slug={gate.slug} from={gate.from} questions={gate.questions} number={chapter.number} />
+          </div>
+        )}
+      </div>
 
       <div className={gate ? 'chapter-body' : undefined}>
       <ReadingProgress />
@@ -45,7 +41,7 @@ export default function ChapterShell({
         <Wrap>
           <Reveal>
             <p className="label !text-[var(--accent-ink)]">
-              {chapter.side ? 'Aside' : `Chapter ${n}`}
+              {chapter.side ? 'Beside the story' : `Chapter ${n}`}
             </p>
           </Reveal>
           <Reveal delay={100}>
@@ -71,36 +67,24 @@ export default function ChapterShell({
       </Wrap>
 
       {/* ── Where you are in the book ── */}
-      <nav className="border-t border-[var(--color-rule-soft)]" aria-label="Chapters">
+      <nav aria-label="Chapters">
         <Wrap>
-          <div className="grid gap-6 py-10 md:grid-cols-3 md:items-center">
-            <div>
-              {prev && (
-                <Link href={`/becoming/${prev.slug}/`} className="group block">
-                  <span className="label">← Previous</span>
-                  <ChapterName
-                    slug={prev.slug}
-                    title={prev.title}
-                    className="mt-1 block font-display text-2xl transition-opacity group-hover:opacity-60"
-                  />
-                </Link>
-              )}
-            </div>
-            <Link href="/becoming/" className="label text-center hover:text-[var(--page-ink)]">
-              All chapters
-            </Link>
-            <div className="md:text-right">
-              {next && (
-                <Link href={`/becoming/${next.slug}/`} className="group block">
-                  <span className="label">Next →</span>
-                  <ChapterName
-                    slug={next.slug}
-                    title={next.title}
-                    className="mt-1 block font-display text-2xl transition-opacity group-hover:opacity-60"
-                  />
-                </Link>
-              )}
-            </div>
+          <div className="chapter-foot look">
+            {prev && (
+              <a className="go" href={`/becoming/${prev.slug}/`}>
+                Back to&nbsp;
+                <ChapterName slug={prev.slug} title={prev.title} />
+              </a>
+            )}
+            <a className="go" href="/becoming/">
+              All the doors
+            </a>
+            {next && (
+              <a className="go" href={`/becoming/${next.slug}/`}>
+                Next:&nbsp;
+                <ChapterName slug={next.slug} title={next.title} />
+              </a>
+            )}
           </div>
         </Wrap>
       </nav>

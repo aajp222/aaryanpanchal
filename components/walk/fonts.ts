@@ -1,8 +1,8 @@
 import localFont from 'next/font/local';
 
 /**
- * Faces for the homepage only. Each file is cut down to Latin plus the few
- * Japanese characters on the page, so all seven together weigh less than one
+ * Every face on the site. Each file is cut down to Latin plus the few Japanese
+ * characters on the homepage, so all seven together weigh less than one
  * photograph. Licences are in fonts/README.md.
  *
  * The canvas can't use a CSS class, so the engine reads the generated family

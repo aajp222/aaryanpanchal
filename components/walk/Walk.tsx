@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { walkFonts } from './fonts';
+import './look.css';
 import './walk.css';
 
 /**
@@ -29,7 +29,7 @@ export default function Walk() {
   }, []);
 
   return (
-    <div ref={root} className={`walk ${walkFonts}`}>
+    <div ref={root} className="look walk">
       <canvas id="stage" aria-hidden="true" />
       <canvas id="melt" aria-hidden="true" />
       <div id="words">
@@ -48,6 +48,18 @@ export default function Walk() {
       <div id="road" />
       <div id="foot" aria-hidden="true" />
       <div id="tale" aria-label="My life so far" role="group" />
+      <form id="lock" autoComplete="off" hidden>
+        <p id="ask">
+          <span /> <input name="word" aria-label="The missing word" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="go" />{' '}
+          <span />
+        </p>
+        <p id="told" aria-live="polite" />
+        <button type="submit">Knock</button>
+        <button type="button" id="seek" hidden>
+          Show me where
+        </button>
+      </form>
+      <button type="button" id="spot" aria-label="The yellow tag" hidden />
       <p id="deep">
         <a href="/becoming/">mera dil patthar ho gaya.</a>
         <span>my heart became stone.</span>
@@ -57,7 +69,7 @@ export default function Walk() {
           <span className="nb">Scroll down for what I make,</span> <span className="nb">up for how I got here</span>
         </span>
       </p>
-      <header id="top">
+      <header id="top" className="tabs">
         <button type="button" id="now" hidden>
           Back to now
         </button>
@@ -72,7 +84,7 @@ export default function Walk() {
       <button type="button" id="onward" hidden>
         Keep walking
       </button>
-      <nav id="line" aria-label="Parts of the site" />
+      <nav id="line" className="menu" aria-label="Parts of the site" />
       <div id="veil" aria-hidden="true" />
     </div>
   );

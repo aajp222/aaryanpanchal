@@ -1,0 +1,202 @@
+/*
+ * What the homepage and every page behind it have in common: paper, ink, the
+ * five kinds of lettering, the tabs at the top and the sentence at the bottom.
+ */
+
+.look {
+  --paper: #fbf6e8;
+  --ink: #1d0f12;
+  --red: #c9371b;
+  position: relative;
+  font:
+    500 17px/1.5 var(--f-body),
+    'Hiragino Sans',
+    system-ui,
+    sans-serif;
+}
+.look *,
+.look *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.look :is(h1, h2, h3, p) {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-variation-settings: normal;
+}
+.look a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.look button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.look :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  border-radius: 0;
+  box-shadow: 0 0 0 6px #1d0f12;
+}
+.look .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.look .nb {
+  white-space: nowrap;
+}
+
+/* ── the five kinds of lettering ── */
+.look .b {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:is(.look, .look *)[data-w='crab'] .a {
+  font-family: var(--f-brush), 'Hiragino Mincho ProN', serif;
+  color: var(--ink);
+}
+:is(.look, .look *)[data-w='crab'] .b {
+  background: var(--paper);
+  padding: 0.02em 0.24em 0.1em;
+}
+:is(.look, .look *)[data-w='photo'] .a {
+  font-family: var(--f-heavy), 'Arial Black', sans-serif;
+  text-shadow:
+    0 2px 3px #000,
+    0 0 24px #000,
+    0 0 60px #000;
+}
+:is(.look, .look *)[data-w='build'] .a {
+  font-family: var(--f-body), system-ui, sans-serif;
+  font-weight: 700;
+  color: #f7eed6;
+}
+:is(.look, .look *)[data-w='build'] .b {
+  background: #1d3f73;
+  border: 0.028em solid #f7eed6;
+  padding: 0.06em 0.26em 0.1em;
+}
+:is(.look, .look *)[data-w='poem'] .a {
+  font-family: var(--f-typed), 'Courier New', monospace;
+  color: var(--ink);
+}
+:is(.look, .look *)[data-w='poem'] .b {
+  background: #ffc93a;
+  padding: 0.16em 0.28em 0.02em;
+}
+:is(.look, .look *)[data-w='music'] .a {
+  font-family: var(--f-serif), serif;
+  font-weight: 700;
+  color: #ffd873;
+  text-shadow:
+    0 2px 0 #0c1628,
+    0 0 26px #0c1628;
+}
+
+/* ── the tabs at the top: washi with ink on it ── */
+.look .tabs {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 6px max(5vw, 14px);
+  pointer-events: none;
+  font-weight: 700;
+  font-size: 16px;
+}
+.look .tabs > * {
+  pointer-events: auto;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.look .tabs [hidden] {
+  display: none;
+}
+.look .go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 14px;
+  margin-right: 8px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    700 16px/1 var(--f-body),
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+.look :is(.tabs > *, .go):hover {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ── the sentence at the bottom, which is the menu ── */
+.look .menu {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px max(5vw, 16px) calc(8px + env(safe-area-inset-bottom));
+  font:
+    500 16px/36px var(--f-body),
+    system-ui,
+    sans-serif;
+  transition: transform 0.35s;
+}
+.look .menu :is(a, button) {
+  border: 0;
+  background: none;
+  padding: 10px 1px;
+  margin: -10px 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: inherit;
+}
+.look .menu :is([aria-current='true'], [aria-current='page']) {
+  text-decoration: none;
+}
+.look .menu :is([aria-current='true'], [aria-current='page']) span {
+  background: var(--red);
+  color: #fff;
+  padding: 4px 7px;
+}
+.look .menu .n {
+  display: none;
+}
+@media (max-width: 700px) {
+  .look .menu {
+    line-height: 38px;
+    text-align: center;
+  }
+  .look .menu .w {
+    display: none;
+  }
+  .look .menu .n {
+    display: inline;
+  }
+}
+@media (max-height: 480px) {
+  .look .menu {
+    padding-block: 2px calc(2px + env(safe-area-inset-bottom));
+  }
+}

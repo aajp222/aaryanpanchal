@@ -41,7 +41,8 @@ export let W = 1,
   cs = 1,
   sn = 0,
   slim = false;
-export const cam = { x: 0, y: 1.5, z: 0, yaw: 0, hor: 0 };
+/** Where you stand, which way you face, the horizon, and how far the end of the path sits from the middle of the screen. */
+export const cam = { x: 0, y: 1.5, z: 0, yaw: 0, hor: 0, off: 0 };
 
 /** Family names for the canvas, read from the CSS variables in fonts.ts. */
 export const faces = {
@@ -100,7 +101,7 @@ const turn = (x: number, y: number, z: number): [number, number, number] => {
   return [dx * cs - dz * sn, y, dx * sn + dz * cs];
 };
 const flat = (p: readonly number[]): [number, number] => [
-  W / 2 + (F * p[0]) / p[2],
+  W / 2 + cam.off + (F * p[0]) / p[2],
   cam.hor + (F * (cam.y - p[1])) / p[2],
 ];
 /** World point to [screen x, screen y, distance], or null when it is behind you. */
@@ -161,7 +162,7 @@ export function glow(x: number, y: number, r: number, ...s: [number, string][]) 
   c.fillRect(x - r, y - r, r * 2, r * 2);
 }
 /** Where the end of the path is on screen. */
-export const vanish = () => W / 2 - F * Math.tan(lim(cs < 0 ? -sn : sn, -0.9, 0.9));
+export const vanish = () => W / 2 + cam.off - F * Math.tan(lim(cs < 0 ? -sn : sn, -0.9, 0.9));
 
 /** Draws something as one see-through layer, so its own parts don't show through each other. */
 export function ghost(alpha: number, draw: () => void) {

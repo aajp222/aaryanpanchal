@@ -13,13 +13,13 @@ import { MENU, POEMS, Stop, World, WorldKey, WORLDS } from '../words';
 import { off, pic } from './art';
 import { GAP, tunnel, board, Writing } from './gates';
 import * as life from './life';
+import { createLock, opened } from './lock';
 import { createMelt, Side, Tex } from './melt';
 import { hop } from './sughad';
 import { aim, attach, c, cam, F, faces, lim, mix, pj, size, slim, sm } from './stage';
 
 /** Screens of scrolling it takes to walk back from the sentence to the first door. */
 const BACK = 3.6;
-const PAST = BACK + life.LENGTH;
 /** Distance between you and a photo you have stopped at. */
 const ARM = 3.2;
 /** The countdown: where the board for age 20 hangs, and metres per year. */
@@ -41,6 +41,7 @@ export function start(root: HTMLElement): () => void {
     o: AddEventListenerOptions = {},
   ) => window.addEventListener(k, f, { ...o, signal });
   attach($<HTMLCanvasElement>('#stage'), root);
+  cam.off = 0;
   const melt = createMelt($<HTMLCanvasElement>('#melt'));
 
   /* ── time: the sentence knows what time it is, and you can drag it ── */
@@ -79,6 +80,38 @@ export function start(root: HTMLElement): () => void {
   };
   bar.innerHTML = `<span class="w">I’m <button type="button" data-life><span>Aaryan</span></button>. </span>I ${MENU.map(([k, l], i) => `${i === 4 ? '<span class="w"> and once spent a term </span><span class="n">, </span>' : ''}<button type="button" data-go="${k}"><span>${l}</span></button>${i === 4 ? '.' : i === 3 ? '' : ', '}`).join('')}`;
 
+  /* ── the first door. While it is shut the page simply ends there, so there is nothing to push against ── */
+  let shut = !opened(),
+    seeking = false;
+  const reach = () => (shut ? life.DOORSTEP : life.LENGTH);
+  const lock = createLock($<HTMLFormElement>('#lock'), signal, {
+    open() {
+      const L = (HOME - scrollY) / V - BACK;
+      shut = false;
+      life.keepBack(tale, false);
+      lay();
+      jump(HOME - (BACK + L) * V);
+      lock.show(false);
+      toLife(life.DOORSTEP + 1.02, 4400);
+    },
+    /** Walks you to the gate with the word on it, and turns you round to read it. */
+    seek() {
+      const want = lock.line();
+      const back = slim ? 3.65 : 3.3, // close enough to read, far enough to fit
+        far = keys[keys.length - 1][1];
+      let i = 3;
+      while (poem(i)?.line !== want && (i + 1) * GAP + back < far) i++;
+      const to = i * GAP + back;
+      fade(() => {
+        jump(yAt(to));
+        z = to;
+        out = true;
+        yaw = Math.PI;
+        seeking = true;
+      });
+    },
+  });
+
   /* ── the road: the past above, the sentence in the middle, work below ── */
   const asked = location.hash.slice(1);
   let key: WorldKey = asked in WORLDS ? (asked as WorldKey) : byHour(),
@@ -97,7 +130,7 @@ export function start(root: HTMLElement): () => void {
     acc = 0,
     lastY = 0,
     night = nightNow(),
-    lock = 0,
+    pause = 0,
     active = -1,
     hold = 0,
     rest = 0,
@@ -161,7 +194,7 @@ export function start(root: HTMLElement): () => void {
     X = innerWidth;
     size(X, V);
     melt?.size(X, V);
-    HOME = Math.round(PAST * V);
+    HOME = Math.round((BACK + reach()) * V);
     let y = HOME + V;
     keys = [
       [HOME, -1],
@@ -186,6 +219,14 @@ export function start(root: HTMLElement): () => void {
     foot = y;
     gatesN = Math.ceil((stops[stops.length - 1].z + 26) / GAP);
     road.style.height = `${foot + V}px`;
+    const at = tags[backdrop(world)];
+    if (at) {
+      // the picture covers the screen with a little to spare, so its edges can float
+      const box = X / V,
+        [w, h] = at[3] > box ? [V * 1.05 * at[3], V * 1.05] : [X * 1.05, (X * 1.05) / at[3]],
+        r = Math.max(46, at[2] * w);
+      spot.style.cssText = `left:${X / 2 + (at[0] - 0.5) * w - r / 2}px;top:${V / 2 + (at[1] - 0.5) * h - r / 2}px;width:${r}px;height:${r}px`;
+    }
   }
   /** Where you stand in the tunnel for a scroll position. */
   const zAt = (y: number) => {
@@ -202,6 +243,16 @@ export function start(root: HTMLElement): () => void {
     return keys[keys.length - 1][1];
   };
 
+  /** The scroll position that puts you at z in the tunnel. */
+  const yAt = (at: number) => {
+    for (let i = 1; i < keys.length; i++) {
+      const [a, p] = keys[i - 1],
+        [b, q] = keys[i];
+      if (at >= p && at <= q && q > p) return mix(a, b, (at - p) / (q - p));
+    }
+    return foot;
+  };
+
   /* ── moving ── */
   const jump = (y: number) => {
     scrollTo({ top: y, behavior: 'instant' });
@@ -215,20 +266,26 @@ export function start(root: HTMLElement): () => void {
     const from = scrollY;
     ride = { from, to, ms: ms || lim((Math.abs(to - from) / V) * 900, 1500, 15000), t: 0 };
   };
+  /** Out, somewhere else, and in again. */
+  const fade = (then: () => void) => {
+    ride = null;
+    veil.classList.add('on');
+    setTimeout(() => {
+      if (signal.aborted) return;
+      then();
+      setTimeout(() => veil.classList.remove('on'), 90);
+    }, 380);
+  };
   /** A short trip is walked. A long one fades out and in again, instead of racing through everything between. */
   const travel = (to: number, ms?: number) => {
     if (still || Math.abs(to - scrollY) < 5.5 * V) {
       glide(to, ms);
       return;
     }
-    ride = null;
-    veil.classList.add('on');
-    setTimeout(() => {
-      if (signal.aborted) return;
+    fade(() => {
       jump(to);
       out = to < HOME;
-      setTimeout(() => veil.classList.remove('on'), 90);
-    }, 380);
+    });
   };
   const toLife = (L: number, ms?: number) => travel(HOME - (BACK + L) * V, ms);
   for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const)
@@ -243,9 +300,9 @@ export function start(root: HTMLElement): () => void {
   on(
     'wheel',
     (e) => {
-      if (lock) {
+      if (pause) {
         e.preventDefault();
-        lock = performance.now() + 140;
+        pause = performance.now() + 140;
       }
     },
     { passive: false },
@@ -253,7 +310,7 @@ export function start(root: HTMLElement): () => void {
   const page = document.documentElement;
   let halted = 0;
   const halt = (ms = 260) => {
-    lock = performance.now() + ms;
+    pause = performance.now() + ms;
     page.style.overflow = 'hidden';
     jump(HOME);
     clearTimeout(halted);
@@ -275,7 +332,7 @@ export function start(root: HTMLElement): () => void {
         moved = performance.now();
         went = Math.sign(d);
       }
-      if (!ride && !lock && !drop && ((lastY > HOME + 8 && y < HOME - 1) || (lastY < HOME - 8 && y > HOME + 1))) {
+      if (!ride && !pause && !drop && ((lastY > HOME + 8 && y < HOME - 1) || (lastY < HOME - 8 && y > HOME + 1))) {
         halt();
         return;
       }
@@ -310,7 +367,7 @@ export function start(root: HTMLElement): () => void {
     );
   /** When the scrolling stops close to something, finish the last few steps. */
   function settle(ms: number) {
-    if (ride || drop || lock || finger || !went || ms - moved < 190) return;
+    if (ride || drop || pause || finger || !went || ms - moved < 190 || lock.busy()) return;
     const y = scrollY,
       d = went;
     went = 0;
@@ -319,14 +376,29 @@ export function start(root: HTMLElement): () => void {
       return;
     }
     if (y < HOME) {
-      const at = life.rest((HOME - y) / V - BACK, -d);
+      const L = (HOME - y) / V - BACK;
+      if (shut && L > life.DOORSTEP - 0.34) {
+        // close to the shut door, the last few steps are the ones up to it
+        if (d < 0 && L < life.DOORSTEP - 0.01) glide(HOME - (BACK + life.DOORSTEP) * V, 480);
+        return;
+      }
+      const at = life.rest(L, -d);
       if (at !== null) glide(HOME - (BACK + at) * V, 620);
       return;
     }
     if (d > 0) for (const s of stops) if (y > s.y0 - V * 0.5 && y < s.y0) glide(s.y0 + 6, 620);
   }
 
-  const backdrop = (w: World) => (w.tall && slim ? `${w.bg}-tall` : (w.wide ?? w.bg));
+  const backdrop = (w: World) => (w.tall && X <= V ? `${w.bg}-tall` : (w.wide ?? w.bg));
+  /** Where the crab holds its tag in each picture: centre across, centre down, size, and the picture's shape. */
+  const tags: Record<string, [number, number, number, number]> = {
+    day: [0.6635, 0.448, 0.075, 1.6],
+    'day-tall': [0.325, 0.778, 0.12, 1 / 1.75],
+    blue: [0.849, 0.424, 0.075, 1.6],
+    'blue-tall': [0.698, 0.722, 0.13, 1 / 1.75],
+    'red-wide': [0.6405, 0.39, 0.07, 1.6],
+    'red-tall': [0.41, 0.642, 0.11, 1 / 1.75],
+  };
   /** Tapping a phrase: its look grows out of the word. Tapping the one you are in walks you in. */
   async function go(k: WorldKey, x: number, y: number, enter?: boolean) {
     if (drop) return;
@@ -346,6 +418,7 @@ export function start(root: HTMLElement): () => void {
     key = k;
     world = WORLDS[key];
     dress(sayA, key);
+    lock.dress(key);
     sayA.style.mask = sayA.style.webkitMask = '';
     sayB.hidden = true;
     sayB.style.opacity = '';
@@ -364,6 +437,7 @@ export function start(root: HTMLElement): () => void {
     'click',
     (e) => {
       const b = (e.target as HTMLElement).closest('button');
+      if (tagged && e.target === deepEl) tagged = false;
       if (!b) return;
       if (b.dataset.go) {
         const r = b.getBoundingClientRect();
@@ -375,9 +449,16 @@ export function start(root: HTMLElement): () => void {
       } else if ('song' in b.dataset || b.id === 'song') song();
       else if ('home' in b.dataset || b.id === 'now') travel(HOME);
       else if (b.id === 'onward') {
+        if (seeking) {
+          seeking = false;
+          toLife(life.DOORSTEP);
+          return;
+        }
         const L = (HOME - scrollY) / V - BACK,
-          to = life.next(L);
+          to = Math.min(life.next(L), reach());
         toLife(to, lim((to - L) * 1500, 1200, 4200));
+      } else if (b.id === 'spot') {
+        tagged = true;
       } else if (b.id === 'mail') travel(stops[stops.length - 1].y0 + V * 0.1);
     },
     { signal },
@@ -388,6 +469,7 @@ export function start(root: HTMLElement): () => void {
     if (L > up[0] + 0.6 && L < up[1] - 0.5 && !(e.target as HTMLElement).closest('button,a')) hop();
   });
   on('keydown', (e) => {
+    if (e.key === 'Escape') tagged = false;
     const by = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
     if (!by || !(e.target instanceof HTMLElement)) return;
     if (e.target.classList.contains('t')) {
@@ -561,8 +643,11 @@ export function start(root: HTMLElement): () => void {
     foots = $('#foot'),
     deepEl = $('#deep'),
     nowBtn = $('#now'),
-    onward = $('#onward');
+    onward = $('#onward'),
+    spot = $('#spot');
+  let tagged = false;
   life.tell(tale);
+  life.keepBack(tale, shut);
   let prev = 0,
     raf = 0;
   function frame(ms: number) {
@@ -570,7 +655,7 @@ export function start(root: HTMLElement): () => void {
     const dt = lim((ms - prev) / 1000, 0.001, 0.1),
       t = still ? 3 : ms / 1000;
     prev = ms;
-    if (lock && ms > lock) lock = 0;
+    if (pause && ms > pause) pause = 0;
     settle(ms);
     if (ride) {
       ride.t += (dt * 1000) / ride.ms;
@@ -579,13 +664,16 @@ export function start(root: HTMLElement): () => void {
       scrollTo({ top: mix(ride.from, ride.to, e), behavior: 'instant' });
       if (k >= 1) ride = null;
     }
-    const y = scrollY,
+    // A phone nudges the page to make room for its keyboard. That isn't walking, so the door stays put, unless you really leave.
+    const typing = shut && lock.busy();
+    if (typing && scrollY > V * 0.4) lock.show(false);
+    const y = typing && scrollY <= V * 0.4 ? 0 : scrollY,
       q = (y - HOME) / V,
       u = -q,
       L = u - BACK,
       inPast = q < -0.01;
     // the walk ends where it began
-    if (L > life.LENGTH - 0.03 && !drop && !lock) {
+    if (L > life.LENGTH - 0.03 && !drop && !pause) {
       enterWorld('crab');
       halt(520);
       return;
@@ -735,7 +823,8 @@ export function start(root: HTMLElement): () => void {
             beat,
           });
         }
-        if (fin < 1)
+        // looking for a word on a gate, the backs of the photos would only be in the way
+        if (fin < 1 && !seeking)
           stops.forEach((s, k) => {
             const d = z - s.z;
             if (d < 0.4 || d > 17) return;
@@ -792,7 +881,14 @@ export function start(root: HTMLElement): () => void {
     }
     bar.classList.toggle('on', q > 0.5 && !drop);
     nowBtn.hidden = q > -0.6 || home > 0.2;
-    onward.hidden = !(L > -0.7 && home < 0.2);
+    // at the shut door there is only the question
+    const asking = shut && L > life.DOORSTEP - 0.12;
+    lock.show(asking && !ride);
+    if (inPast) seeking = false;
+    onward.hidden = asking || !(seeking || (L > -0.7 && home < 0.2));
+    onward.classList.toggle('high', seeking);
+    const say = seeking ? 'Back to the door' : 'Keep walking';
+    if (onward.textContent !== say) onward.textContent = say;
     active = -1;
     stopEls.forEach((e, k) => {
       const s = stops[k],
@@ -811,7 +907,11 @@ export function start(root: HTMLElement): () => void {
         });
     });
     foots.style.opacity = String(inPast ? life.light(L) : (life.light(-9), 0));
-    deepEl.classList.toggle('on', hold > 0.8);
+    // the crab on the sentence is holding a yellow tag
+    if (tagged && (Math.abs(q) > 0.03 || drop)) tagged = false;
+    spot.hidden = !tags[backdrop(world)] || Math.abs(q) > 0.02 || !!drop;
+    deepEl.classList.toggle('on', hold > 0.8 || tagged);
+    deepEl.classList.toggle('dark', tagged);
   }
 
   /** At seven, one page hangs to the side. Stand still beside it. */
@@ -852,6 +952,7 @@ export function start(root: HTMLElement): () => void {
   const was = history.scrollRestoration;
   history.scrollRestoration = 'manual';
   dress(sayA, key);
+  lock.dress(key);
   build();
   lay();
   jump(HOME);
@@ -888,7 +989,7 @@ export function start(root: HTMLElement): () => void {
   let rw = X,
     rv = V;
   on('resize', () => {
-    if (innerWidth === rw && Math.abs(innerHeight - rv) < 130) return;
+    if (innerWidth === rw && (Math.abs(innerHeight - rv) < 130 || lock.busy())) return; // toolbars and keyboards
     rw = innerWidth;
     rv = innerHeight;
     const q = (scrollY - HOME) / V;

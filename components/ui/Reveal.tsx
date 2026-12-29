@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Text arriving the way a thought is remembered rather than the way a page
- * loads. Under prefers-reduced-motion it simply starts arrived.
+ * loads. It is there from the start, and only steps back to arrive once it is
+ * known to be below the screen, so nothing depends on this running. Under
+ * prefers-reduced-motion it simply stays.
  */
 export default function Reveal({
   children,
@@ -18,12 +20,13 @@ export default function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(true); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const el = ref.current;
-    if (!el) return;
+    if (!el || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    setShown(false);
     const io = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } },
       { rootMargin: '0px 0px -12% 0px' }

@@ -1,6 +1,8 @@
-# Homepage typefaces
+# Typefaces
 
-Each file is cut down to Latin letters and the few Japanese characters on the page.
+Every page uses these. Each file is cut down to Latin letters and the few Japanese
+characters on the homepage. Four of them are copied to `public/assets/fonts` for
+`/play.html`, which is a plain page of its own.
 
 | File | Typeface | Licence |
 |---|---|---|
