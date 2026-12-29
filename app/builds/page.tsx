@@ -1,139 +1,132 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Monument from '@/components/ui/Monument';
-import Reveal from '@/components/ui/Reveal';
-import { Section, Wrap } from '@/components/ui/Section';
-import Tinted from '@/components/ui/Tinted';
+import Inside from '@/components/inside/Inside';
+import { End, Menu, Open, pictureFor, Sheet, Tabs } from '@/components/inside/parts';
+import { Cards, Gates, Keys, MapOfIdeas, Steps, Terminal } from '@/components/inside/drawings';
 
 export const metadata: Metadata = {
   title: 'Builds',
   description:
-    'Smaller things Aaryan Panchal has built — a companion iOS app, a step sequencer, a text-mode terminal, a personal CRM, and this website.',
+    'Things Aaryan Panchal has built: a day planner you read like a watch, a shelf for files, a crab mystery game, a step sequencer, a terminal, and this website.',
 };
 
 type Build = {
   name: string;
-  year: string;
+  /** Year, then where it runs or what it is made with. */
+  with: string;
   what: string;
-  stack: string[];
+  /** Screenshots in public/walk, or a drawing. */
+  pics?: string[];
+  drawing?: React.ReactNode;
   href?: string;
-  external?: boolean;
+  act?: string;
   note?: string;
 };
 
 const BUILDS: Build[] = [
   {
+    name: 'Orbit',
+    with: '2026, Mac and iPhone',
+    what: 'A day planner you read like a wristwatch. It has ten faces, from an open skeleton to a plain digital.',
+    pics: ['watch', 'faces'],
+  },
+  {
     name: 'EpiSafe companion app',
-    year: '2025',
-    what: 'Expiry reminders, device location, and an alert to an emergency contact the moment the injector fires. The hardware stays dead-simple so the phone can do the thinking.',
-    stack: ['iOS', 'Bluetooth LE', 'TestFlight'],
+    with: '2025, iOS and Bluetooth LE, on TestFlight',
+    what: 'Expiry reminders, device location, and an alert to an emergency contact the moment the injector fires. The hardware stays dead simple so the phone can do the thinking.',
+    pics: ['injector'],
     href: '/work/episafe/',
+    act: 'Read the case study',
+  },
+  {
+    name: 'Stow',
+    with: '2026, Mac',
+    what: 'A shelf for files at the edge of your Mac. Drag things in, drag them out later.',
+    pics: ['stow'],
+  },
+  {
+    name: 'Yellow Tag After Dark',
+    with: '2026, in the browser',
+    what: 'A small mystery game set in a harbor where everyone is a crab.',
+    pics: ['game'],
   },
   {
     name: 'This website',
-    year: '2026',
-    what: 'A static site with a twenty-chapter autobiography bolted underneath it. The chapters share one stylesheet at twenty-six different settings — a single saturation dial takes it from chromaless in Stone to full spectrum by Flesh, and the display typeface is driven off the same number so the letterforms soften as the story does.',
-    stack: ['Next.js', 'TypeScript', 'MDX', 'Tailwind'],
-    href: '/becoming/',
+    with: '2026, Next.js and TypeScript',
+    what: 'One sentence, and a road in both directions. The gates are drawn in code, the photos melt in a small shader, and the crab is mine.',
+    drawing: <Gates />,
+    href: '/',
+    act: 'Start at the sentence',
   },
   {
     name: 'The map',
-    year: '2026',
-    what: 'The concepts in Becoming as a network, computed from the writing rather than drawn by hand — position around the ring is where an idea sits in the story, size is how much there is, colour comes from the chapter it lives closest to. It redraws itself as the archive grows, which means it can show me things I did not arrange.',
-    stack: ['SVG', 'React'],
+    with: '2026, SVG and React',
+    what: 'The ideas in my writing as a network, computed from the writing rather than drawn by hand. Size is how much there is. It redraws itself as I add to it, which means it can show me things I did not arrange.',
+    drawing: <MapOfIdeas />,
     href: '/becoming/map/',
+    act: 'Open the map',
   },
   {
     name: 'The instrument',
-    year: '2026',
-    what: 'Press a letter, get a shape, a synthesised tone, and a poem. No samples, no audio files — just oscillators, and the whole archive mapped onto a keyboard.',
-    stack: ['Web Audio', 'React'],
+    with: '2026, Web Audio and React',
+    what: 'Press a letter, get a shape, a synthesised tone, and a poem. No samples, no audio files. Just oscillators, and everything I’ve written mapped onto a keyboard.',
+    drawing: <Keys />,
     href: '/writing/',
+    act: 'Play it',
   },
   {
-    name: 'Beat Lab & the arcade',
-    year: '2025',
-    what: 'A 4×16 step sequencer with a synthesised kit, two small games, and a drawer of throwable photographs. The after-hours room — still dark on purpose, because that is what it is.',
-    stack: ['Canvas', 'Web Audio', 'Vanilla JS'],
+    name: 'Beat Lab and the arcade',
+    with: '2025, Canvas and Web Audio',
+    what: 'A step sequencer with a synthesised kit, two small games, and a drawer of throwable photographs.',
+    drawing: <Steps />,
     href: '/play.html',
-    external: true,
+    act: 'Go in after hours',
   },
   {
     name: 'The terminal',
-    year: '2025',
-    what: 'A text-mode room with a working snake game, and now a query console for the writing archive. Type "archive trust" and it answers.',
-    stack: ['Vanilla JS'],
+    with: '2025, plain JavaScript',
+    what: 'A text-mode room with a working snake game, and now a way to search my writing. Type “archive trust” and it answers.',
+    drawing: <Terminal />,
     href: '/void.html',
-    external: true,
+    act: 'Open the terminal',
   },
   {
     name: 'Personal CRM',
-    year: '2025',
+    with: '2025, plain JavaScript',
     what: 'A single-page lead tracker for the photography work. Data lives in the browser and never leaves it, which is both a privacy decision and an excuse not to run a server.',
-    stack: ['localStorage', 'Vanilla JS'],
-    note: 'Passcode-gated — it is my actual working copy.',
+    drawing: <Cards />,
+    note: 'It’s behind a passcode, because it’s my actual working copy.',
   },
 ];
 
 export default function BuildsPage() {
+  const picture = pictureFor('build');
   return (
-    <Tinted palette="builds">
-      <Wrap>
-        <header className="py-[clamp(3rem,8vw,6rem)]">
-          <Reveal><p className="label">The shelf</p></Reveal>
-          <Monument size="colossal" as="h1" className="mt-6">Builds</Monument>
-          <Reveal delay={160}>
-            <p className="measure mt-8 text-[clamp(1.05rem,1.6vw,1.2rem)] text-[var(--color-ink-2)]">
-              Smaller things. Some of these are useful, some were an excuse to learn something, and
-              one is a step sequencer I wrote instead of sleeping. I learn by building — it is the
-              same loop as everything else on this site, just with a shorter feedback cycle.
-            </p>
-          </Reveal>
-        </header>
-      </Wrap>
-
-      <Section>
-        <ul className="border-t border-[var(--color-rule-soft)]">
-          {BUILDS.map((b, i) => {
-            const inner = (
-              <>
-                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                  <h2 className="font-display text-[clamp(1.5rem,3.4vw,2.4rem)] leading-none transition-opacity group-hover:opacity-60">
-                    {b.name}
-                  </h2>
-                  <span className="label tabular-nums">{b.year}</span>
-                  {b.external && <span className="label !text-[var(--accent-ink)]">after hours ↗</span>}
-                </div>
-                <p className="measure mt-3 text-[var(--color-ink-2)]">{b.what}</p>
-                {b.note && <p className="label mt-3 !normal-case !tracking-normal">{b.note}</p>}
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {b.stack.map((s) => (
-                    <li key={s} className="label rounded-full border border-[var(--color-rule)] px-3 py-1 !normal-case !tracking-normal">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            );
-
-            return (
-              <li key={b.name} className="border-b border-[var(--color-rule-soft)] py-[clamp(1.8rem,3.5vw,2.8rem)]">
-                <Reveal delay={Math.min(i * 60, 240)}>
-                  {b.href ? (
-                    b.external ? (
-                      <a href={b.href} className="group block">{inner}</a>
-                    ) : (
-                      <Link href={b.href} className="group block">{inner}</Link>
-                    )
-                  ) : (
-                    <div>{inner}</div>
-                  )}
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-    </Tinted>
+    <Inside look="build" {...picture}>
+      <Tabs />
+      <Open
+        {...picture}
+        title="Builds"
+        lead="Smaller things. Some of these are useful, some were an excuse to learn something, and one is a step sequencer I wrote instead of sleeping."
+      />
+      {BUILDS.map((b) => (
+        <Sheet
+          key={b.name}
+          board={b.name}
+          posts={[b.name, b.with.split(', ')[0]]}
+          hang={b.drawing ?? b.pics!.map((p) => <img key={p} src={`/walk/${p}.jpg`} alt="" loading="lazy" />)}
+        >
+          <p className="with">{b.with}</p>
+          <p className="big">{b.what}</p>
+          {b.note && <p>{b.note}</p>}
+          {b.href && (
+            <a className="go" href={b.href}>
+              {b.act}
+            </a>
+          )}
+        </Sheet>
+      ))}
+      <End look="build" />
+      <Menu at="build" />
+    </Inside>
   );
 }

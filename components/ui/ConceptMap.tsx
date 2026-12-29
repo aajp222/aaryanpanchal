@@ -178,11 +178,11 @@ export default function ConceptMap({ nodes, edges }: { nodes: MapNode[]; edges: 
                   <button
                     type="button"
                     onClick={() => setSelected(n.theme)}
-                    className="flex items-center gap-2 rounded-full border border-[var(--color-rule)] px-3 py-1.5 text-[0.86rem] transition-colors hover:border-[var(--page-ink)]"
+                    className="chip"
                   >
-                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: n.color }} />
+                    <span aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ background: n.color }} />
                     {n.theme}
-                    <span className="text-[var(--color-ink-4)]">{n.weight}</span>
+                    <span className="count">{n.weight}</span>
                   </button>
                 </li>
               ))}
@@ -206,10 +206,10 @@ export default function ConceptMap({ nodes, edges }: { nodes: MapNode[]; edges: 
                       <button
                         type="button"
                         onClick={() => setSelected(n.theme)}
-                        className="rounded-full border border-[var(--color-rule)] px-3 py-1 text-[0.86rem] transition-colors hover:border-[var(--page-ink)]"
-                        style={{ borderColor: n.weight >= 5 ? byTheme.get(n.theme)?.color : undefined }}
+                        className="chip"
                       >
-                        {n.theme} <span className="text-[var(--color-ink-4)]">{n.weight}</span>
+                        <span aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ background: byTheme.get(n.theme)?.color }} />
+                        {n.theme} <span className="count">{n.weight}</span>
                       </button>
                     </li>
                   ))}

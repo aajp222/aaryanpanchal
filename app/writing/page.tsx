@@ -1,12 +1,10 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getPieces, getPiece, themeIndex, getChapter } from '@/lib/content';
+import { getPieces, getPiece, themeIndex } from '@/lib/content';
 import Instrument, { type Playable } from '@/components/scenes/Instrument';
 import ArchiveBrowser, { type Entry } from '@/components/ui/ArchiveBrowser';
-import Monument from '@/components/ui/Monument';
-import Reveal from '@/components/ui/Reveal';
-import { Wrap } from '@/components/ui/Section';
-import Tinted from '@/components/ui/Tinted';
+import Inside from '@/components/inside/Inside';
+import { MapOfIdeas } from '@/components/inside/drawings';
+import { End, Menu, Open, pictureFor, Sheet, Tabs } from '@/components/inside/parts';
 
 export const metadata: Metadata = {
   title: 'Writing',
@@ -32,53 +30,41 @@ export default function WritingPage() {
     }));
 
   const entries: Entry[] = pieces
-    .map((p) => {
-      const sibling = p.rawOf ? getPiece(p.rawOf) : pieces.find((o) => o.rawOf === p.slug);
-      const chapter = p.chapter ? getChapter(p.chapter) : undefined;
-      return {
-        slug: p.slug,
-        title: p.title,
-        kind: p.kind,
-        state: p.state,
-        date: p.date,
-        themes: p.themes,
-        chapter: p.chapter,
-        chapterTitle: chapter?.title,
-        version: p.version,
-        hasSibling: Boolean(sibling),
-        excerpt: excerpt(p.body, 3),
-      };
-    })
+    .map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      kind: p.kind,
+      state: p.state,
+      themes: p.themes,
+      hasSibling: Boolean(p.rawOf ? getPiece(p.rawOf) : pieces.find((o) => o.rawOf === p.slug)),
+      excerpt: excerpt(p.body, 3),
+      key: p.key,
+    }))
     .sort((a, b) => a.title.localeCompare(b.title));
 
+  const picture = pictureFor('poem');
   return (
-    <Tinted palette="writing"><Wrap>
-      <header className="pb-[clamp(2rem,4vw,3rem)] pt-[clamp(2rem,5vw,4rem)]">
-        <Reveal><p className="label">The archive</p></Reveal>
-        <Monument size="huge" as="h1" className="mt-4">Writing</Monument>
-        <Reveal delay={160}>
-          <p className="measure mt-6 text-[clamp(1.02rem,1.4vw,1.14rem)] text-[var(--color-ink-2)]">
-            Poems, songs, prayers, jokes, one-line thoughts and drafts that disagree with each other.
-            Some of it is good. Some of it is immature, unfinished, or something I no longer believe.
-            All of it is left as it was written — lowercase, misspellings and all — because the point
-            isn&#39;t the finished thing. It&#39;s watching a thought change when a person does.
-          </p>
-        </Reveal>
-      </header>
-
-      <Instrument pieces={playable} />
-
-      <section className="py-[clamp(3rem,7vw,6rem)]">
-        <ArchiveBrowser entries={entries} themes={themeIndex()} />
-        <p className="mt-12 border-t border-[var(--color-rule-soft)] pt-6">
-          <Link
-            href="/becoming/map/"
-            className="border-b border-[var(--accent-hair)] pb-1 font-display text-[clamp(1.15rem,2vw,1.5rem)] italic transition-colors hover:border-[var(--accent)]"
-          >
-            See all of it as a map →
-          </Link>
-        </p>
+    <Inside look="poem" {...picture}>
+      <Tabs />
+      <Open
+        {...picture}
+        title="Writing"
+        lead="Poems, songs, prayers, jokes, and drafts that disagree with each other. All of it is left the way it was written, because the point isn’t the finished thing. It’s watching a thought change when a person does."
+      />
+      <section className="sheet fade yellow" data-posts={['press a letter', 'pull a slip'].join('|')}>
+        <div className="paper">
+          <Instrument pieces={playable} />
+        </div>
       </section>
-    </Wrap></Tinted>
+      <ArchiveBrowser entries={entries} themes={themeIndex().map((t) => t.theme)} />
+      <Sheet board="The map" posts={['trust', 'love', 'grief', 'god', 'humor', 'family']} hang={<MapOfIdeas />}>
+        <p className="big">All of it again, as a picture of how the ideas are tangled together.</p>
+        <a className="go red" href="/becoming/map/">
+          Open the map
+        </a>
+      </Sheet>
+      <End look="poem" />
+      <Menu at="poem" />
+    </Inside>
   );
 }

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import { fraunces, jetbrains, grotesk } from './fonts';
-import Nav from '@/components/ui/Nav';
-import Footer from '@/components/ui/Footer';
+import { walkFonts } from '@/components/walk/fonts';
 import Secrets from '@/components/ui/Secrets';
 import LockScript from '@/components/ui/LockScript';
 import LockSync from '@/components/ui/LockSync';
@@ -30,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${jetbrains.variable} ${grotesk.variable}`}>
+    <html lang="en" className={walkFonts} suppressHydrationWarning>
       <body className="min-h-screen">
         <LockStyles />
         <LockScript />
@@ -41,9 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Nav />
         <main id="main">{children}</main>
-        <Footer />
         <Secrets />
       </body>
     </html>

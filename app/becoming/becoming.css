@@ -1,0 +1,350 @@
+/*
+ * The long story. Every chapter keeps its own colour (lib/palette.ts), printed
+ * on the same washi and set in the same letters as the rest of the site.
+ */
+
+.long .tabs {
+  position: absolute;
+}
+.long .chapter .tabs > :first-child {
+  margin-right: auto;
+}
+.long .chapter {
+  position: relative;
+  background-image: url(/walk/fibres.jpg);
+  background-size: 620px;
+  background-blend-mode: multiply;
+}
+/* labels say what they are in plain words */
+.long .chapter .label {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0 !important; /* some labels space themselves out */
+  line-height: 1.5;
+  text-transform: none;
+}
+/* titles and the lines that get a whole screen are brushed */
+.long .chapter :is(h1, h2, h3, .font-display[class*='font-[350]']) {
+  font-family: var(--f-brush), serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+.long .chapter :is(h1, h2, h3, .font-display[class*='font-[350]']) em {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.16em;
+}
+/* the rest of the big text is plain */
+.long .font-display {
+  font-family: var(--f-body), sans-serif;
+  letter-spacing: 0;
+}
+/* and verse is typed, the way it is everywhere else */
+.long .font-display.italic {
+  font-family: var(--f-typed), 'Courier New', monospace;
+  font-style: normal;
+}
+.long .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px;
+  background: #fffaec;
+  color: #1d0f12;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.long .chip:hover {
+  background: #c9371b;
+  color: #fff;
+}
+.long .chip .count {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.long .chapter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px 0 90px;
+}
+.long .chapter-foot > :last-child {
+  margin-left: auto;
+}
+.long .go {
+  background: var(--ink);
+  color: #fff;
+  margin: 0;
+}
+
+/* ── the hallway: one door per chapter ── */
+.inside .hall {
+  position: relative;
+  z-index: 2;
+  padding: 84px max(5vw, 14px) 96px;
+  color: #e9eefa;
+  background: linear-gradient(#22335a, #3b5487 40%, #2a3f6b);
+}
+.inside .hall .sign {
+  max-width: 34em;
+}
+.inside h2.sign {
+  font: 400 clamp(27px, 3vw, 40px) / 1.2 var(--f-brush), serif;
+  margin-top: 54px;
+}
+.inside .hall .sign :is(a, button) {
+  font-weight: 700;
+}
+.inside .hall button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inside .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 40px 0;
+  margin: 36px calc(max(5vw, 14px) * -1);
+  padding: 0 max(5vw, 14px);
+}
+.inside .way {
+  --turn: 0deg;
+  display: grid;
+  justify-items: center;
+  text-decoration: none;
+}
+.inside .way.ajar {
+  --turn: -52deg;
+}
+.inside .way .jamb {
+  width: 108px;
+}
+.jamb {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.82;
+  perspective: 620px;
+  border: solid #a9bbdc;
+  border-width: 9px 9px 0;
+  outline: 3px solid #1d0f12;
+  background: radial-gradient(circle at 50% 42%, #fff6d8, var(--light, #ffe7a8) 74%);
+}
+/* the carpet it stands on, lit when the door is open */
+.inside .way .jamb::after {
+  content: '';
+  position: absolute;
+  left: -34px;
+  right: -34px;
+  top: 100%;
+  height: 13px;
+  background: #74291f;
+  border-top: 3px solid #1d0f12;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  background: #c9401f;
+  outline: 3px solid #1d0f12;
+  transform-origin: 0 50%;
+  transform: rotateY(var(--turn, 0deg));
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+/* two panels and a brass knob */
+.leaf::before {
+  content: '';
+  position: absolute;
+  inset: 8% 15%;
+  background: linear-gradient(#1d0f12, #1d0f12) 0 50% / 100% 3px no-repeat, #ab3017;
+  border: 2px solid #1d0f12;
+}
+.leaf::after {
+  content: '';
+  position: absolute;
+  right: 3%;
+  top: 52%;
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f2b62c;
+  border: 2px solid #1d0f12;
+}
+.inside .way.ajar:is(:hover, :focus-visible) {
+  --turn: -74deg;
+}
+.inside .way:not(.ajar):is(:hover, :focus-visible) .leaf {
+  animation: knock 0.4s;
+}
+@keyframes knock {
+  25%,
+  75% {
+    transform: rotateY(-5deg);
+  }
+  50% {
+    transform: rotateY(0deg);
+  }
+}
+.inside .plate {
+  margin-top: 26px;
+  padding: 3px 11px 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.inside .plate b {
+  color: var(--red);
+  margin-right: 3px;
+}
+.inside .way:hover .plate {
+  background: var(--red);
+  color: #fff;
+}
+.inside .way:hover .plate b {
+  color: inherit;
+}
+.inside .plate .ch-bar {
+  width: 3.4em;
+}
+@media (max-width: 699px) {
+  .inside .row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 0;
+  }
+  .inside .way .jamb {
+    width: 84px;
+    border-width: 7px 7px 0;
+  }
+  .inside .way .jamb::after {
+    left: -20px;
+    right: -20px;
+  }
+  .inside .plate {
+    padding-inline: 7px;
+    font-size: 15px;
+  }
+}
+
+/* ── one of those doors, up close, with a question pinned to it ── */
+.shut {
+  --turn: 0deg;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 84px 16px 40px;
+  overflow: hidden;
+  background:
+    linear-gradient(#0000 86%, #121b33 86% 88%, #5c2119 88%),
+    linear-gradient(90deg, #2a3f6b, #46639a 50%, #2a3f6b);
+}
+.shut.opening {
+  --turn: -78deg;
+}
+.shut .jamb {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  height: min(80vh, 720px);
+  transform: translateX(-50%);
+  border-width: 16px 16px 0;
+}
+.shut .leaf {
+  transition-duration: 1.2s;
+}
+.note {
+  position: relative;
+  outline: 1px solid #0000; /* smooths the tilted edges in Safari */
+  width: min(450px, 100%);
+  padding: 34px 28px 28px;
+  color: #1d0f12;
+  background: linear-gradient(#c2331c 12px, #0000 0), #fbf6e8;
+  transform: rotate(-1.2deg);
+  transition: opacity 0.5s;
+}
+.opening .note {
+  opacity: 0;
+}
+.note.no {
+  animation: shaken 0.42s;
+}
+@keyframes shaken {
+  20%,
+  60% {
+    transform: translateX(-9px) rotate(-2.4deg);
+  }
+  40%,
+  80% {
+    transform: translateX(9px) rotate(0.4deg);
+  }
+}
+.long .note h1 {
+  font: 700 17px/1.4 var(--f-serif), serif;
+  color: #c2331c;
+}
+.note label {
+  display: block;
+  margin-top: 14px;
+}
+.note label span {
+  display: block;
+  font: 400 clamp(32px, 3vw, 39px) / 1.02 var(--f-pen), 'Bradley Hand', cursive;
+  color: #20325e;
+  text-wrap: balance;
+}
+.note label input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 4px;
+  font: 400 36px/1.15 var(--f-pen), 'Bradley Hand', cursive;
+  color: #c2331c;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid #20325e;
+  border-radius: 0;
+}
+.look .note label input:focus {
+  outline: none;
+  box-shadow: none;
+  border-bottom: 5px solid #c2331c;
+}
+.note .missed input {
+  border-color: #c2331c;
+}
+.long .note p {
+  margin-top: 18px;
+}
+.note :is(button, .other) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 18px;
+  padding: 0 20px;
+  border: 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+.note button {
+  background: #1d0f12;
+  color: #fff;
+}
+.note .other {
+  margin-left: 4px;
+  background: #e5dcc4;
+}
+.note :is(button, .other):hover {
+  background: #c9371b;
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .shut .jamb {
+    height: auto;
+    width: min(88vw, 400px);
+  }
+}

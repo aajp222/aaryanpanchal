@@ -1,0 +1,586 @@
+/* The homepage. Everything is scoped to .walk, so no other page is touched. What it shares with them is in look.css. */
+
+.walk {
+  color: #fff;
+}
+.walk canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  max-width: none;
+  touch-action: pan-y;
+}
+.walk #stage {
+  z-index: 0;
+}
+.walk #melt {
+  z-index: 1;
+  pointer-events: none;
+}
+.walk #road {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── the sentence, also used small as the menu ── */
+.walk #words {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.walk .say {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  padding: 58px max(5vw, 20px) 84px;
+  font-size: clamp(33px, 5.9vw, 82px);
+  line-height: 1.16;
+  will-change: transform;
+}
+.walk .say[hidden] {
+  display: none;
+}
+.walk .say .a {
+  display: block;
+  max-width: 18em;
+  text-wrap: pretty;
+}
+.walk .say :is(button, a) {
+  all: unset;
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+  -webkit-tap-highlight-color: transparent;
+}
+.walk .say :is(button, a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.walk .say .t {
+  text-decoration-style: dotted;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  font-variant-numeric: tabular-nums;
+}
+/* ── the sentence in each look ── */
+.walk .say[data-w='crab'] {
+  line-height: 1.44;
+}
+.walk [data-w='crab'] .t {
+  font-family: var(--f-serif), serif;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+.walk .say[data-w='photo'] {
+  font-size: clamp(31px, 5.3vw, 74px);
+}
+.walk .say[data-w='build'] {
+  font-size: clamp(31px, 4.9vw, 70px);
+  line-height: 1.52;
+}
+.walk .say[data-w='poem'] {
+  font-size: clamp(30px, 5.1vw, 72px);
+  line-height: 1.5;
+}
+.walk .say[data-w='music'] {
+  font-size: clamp(32px, 5.6vw, 78px);
+  line-height: 1.26;
+}
+
+/* on a wide screen the words keep left, and the drawing gets the rest */
+@media (min-width: 900px) {
+  .walk .say:is([data-w='crab'], [data-w='build'], [data-w='poem'], [data-w='music']) {
+    font-size: clamp(38px, 4.3vw, 72px);
+  }
+  .walk .say:is([data-w='crab'], [data-w='build'], [data-w='poem'], [data-w='music']) .a {
+    max-width: 13.4em;
+  }
+}
+
+/* ── labels: washi with ink on it ── */
+.walk #hint {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 0;
+  padding: 0 16px max(20px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.walk #hint > span {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+/* ── the tabs ── */
+.walk #onward:hover {
+  background: var(--red);
+  color: #fff;
+}
+.walk #onward[hidden] {
+  display: none;
+}
+.walk #now {
+  margin-right: auto;
+}
+.walk #song {
+  margin-left: auto;
+}
+.walk #song[hidden] + a {
+  margin-left: auto;
+}
+.walk #now:not([hidden]) ~ :is(a, #song) {
+  margin-left: 0;
+}
+
+/* ── a photo you have walked up to ── */
+.walk .stop {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.walk .view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  opacity: 0;
+  visibility: hidden;
+}
+.walk .view::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 56%;
+  background: linear-gradient(to top, #0a0608f5 16%, #0a060800);
+  pointer-events: none;
+}
+.walk .strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.walk .strip::-webkit-scrollbar {
+  display: none;
+}
+.walk .many .strip {
+  cursor: grab;
+}
+.walk .strip.held {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.walk .pane {
+  flex: 0 0 100%;
+  position: relative;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.walk .pane img {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  max-width: 80%;
+  max-height: 54%;
+}
+.walk .txt {
+  position: absolute;
+  left: max(5vw, 20px);
+  right: max(5vw, 20px);
+  bottom: 118px;
+  max-width: 640px;
+}
+.walk .txt h2 {
+  font-size: clamp(32px, 4.7vw, 58px);
+  line-height: 1.16;
+}
+.walk .txt:is([data-w='crab'], [data-w='poem']) h2 {
+  line-height: 1.38;
+}
+.walk .txt p {
+  font:
+    500 clamp(17px, 1.5vw, 20px) / 1.45 var(--f-body),
+    system-ui,
+    sans-serif;
+  margin-top: 10px;
+  max-width: 38ch;
+  text-shadow: 0 1px 8px #000;
+  overflow-wrap: anywhere;
+}
+.walk .txt :is(a, button) {
+  pointer-events: auto;
+}
+.walk .step {
+  position: absolute;
+  right: max(5vw, 20px);
+  bottom: 118px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 6px #000;
+}
+.walk .many .step {
+  display: flex;
+}
+.walk .step button {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #0a060888;
+  display: grid;
+  place-items: center;
+}
+.walk .step button:hover {
+  background: #fff;
+  color: #000;
+}
+@media (hover: none) {
+  .walk .step button {
+    display: none;
+  }
+  .walk .step {
+    bottom: auto;
+    top: 66px;
+    right: 20px;
+  }
+}
+
+/* ── the menu waits until you have started walking ── */
+.walk #line {
+  transform: translateY(102%);
+  visibility: hidden;
+  transition:
+    transform 0.35s,
+    visibility 0s 0.35s;
+}
+.walk #line.on {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s;
+}
+@media (max-width: 700px) {
+  .walk #hint > span {
+    width: min-content;
+  }
+}
+
+/* ── the life walk ── */
+.walk #foot {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  height: 52%;
+  opacity: 0;
+  background: linear-gradient(to top, #0a0608f0 22%, #0a060800);
+  pointer-events: none;
+}
+.walk #tale {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+.walk .line {
+  position: absolute;
+  left: max(6vw, 20px);
+  right: max(6vw, 20px);
+  top: max(7vh, 62px);
+  margin-inline: auto !important;
+  max-width: 21em;
+  text-align: center;
+  text-wrap: balance;
+  font:
+    400 clamp(33px, 4.5vw, 60px) / 0.98 var(--f-pen),
+    'Bradley Hand',
+    cursive;
+  opacity: 0;
+  text-shadow:
+    0 0 3px #0b0712,
+    0 0 16px #0b0712cc,
+    0 2px 4px #0b0712;
+}
+.walk .line.dark {
+  color: #1d0f12;
+  text-shadow:
+    0 0 3px #fff6de,
+    0 0 14px #fff6de,
+    0 0 30px #fff6de;
+}
+.walk .line.big {
+  font-size: clamp(46px, 7.4vw, 100px);
+  max-width: 12em;
+  line-height: 0.9;
+}
+.walk .line.low {
+  top: auto;
+  bottom: max(92px, 13vh);
+}
+.walk .line small {
+  display: block;
+  margin-top: 14px;
+  font:
+    500 clamp(17px, 1.5vw, 20px) / 1.45 var(--f-body),
+    'Hiragino Sans',
+    system-ui,
+    sans-serif;
+}
+.walk #onward {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+}
+.walk #veil {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  background: #f1e7cf;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s;
+}
+.walk #veil.on {
+  opacity: 1;
+}
+.walk #deep {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 0 24px;
+  font:
+    400 clamp(44px, 6.6vw, 92px) / 0.95 var(--f-pen),
+    'Bradley Hand',
+    cursive;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.6s,
+    visibility 0s 1.6s;
+  text-shadow:
+    0 0 22px #000,
+    0 0 6px #000;
+}
+.walk #deep.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.6s;
+}
+.walk #deep a {
+  text-decoration: none;
+}
+.walk #deep span {
+  font-size: 0.55em;
+}
+
+/* the yellow tag on the crab's claw. It looks like part of the picture because it is. */
+.walk #spot {
+  position: fixed;
+  z-index: 2; /* under the words, so it never gets in the way of a phrase */
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.walk #spot[hidden] {
+  display: none;
+}
+.walk #deep.dark {
+  z-index: 8;
+  background: #0b0712ee;
+  cursor: pointer;
+}
+
+/* ── the first door is shut, and this is pinned to it ── */
+.walk #lock {
+  position: fixed;
+  outline: 1px solid #0000; /* smooths the tilted edges in Safari */
+  z-index: 5;
+  left: 50%;
+  top: 46%;
+  width: min(430px, calc(100vw - 44px));
+  padding: 36px 26px 26px;
+  text-align: center;
+  background: linear-gradient(#c2331c 12px, #0000 0), var(--paper);
+  color: var(--ink);
+  transform: translate(-50%, -46%) rotate(-1.4deg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s,
+    visibility 0s 0.5s;
+}
+.walk #lock[hidden] {
+  display: none;
+}
+.walk #lock.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s;
+}
+.walk #lock.no {
+  animation: rattle 0.42s;
+}
+@keyframes rattle {
+  20%,
+  60% {
+    transform: translate(calc(-50% - 9px), -46%) rotate(-2.6deg);
+  }
+  40%,
+  80% {
+    transform: translate(calc(-50% + 9px), -46%) rotate(0.4deg);
+  }
+}
+.walk #ask {
+  font: 400 clamp(37px, 3.4vw, 46px) / 1.08 var(--f-pen), 'Bradley Hand', cursive;
+  color: #20325e;
+  text-wrap: balance;
+}
+.walk #ask input {
+  width: 4.6em;
+  height: 1.1em;
+  padding: 0;
+  font: inherit;
+  color: #c2331c;
+  text-align: center;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid #20325e;
+  border-radius: 0;
+}
+.walk #ask input:focus {
+  outline: none;
+  box-shadow: none;
+  border-bottom: 5px solid #c2331c;
+}
+.walk #told {
+  margin-top: 16px;
+  text-wrap: balance;
+}
+.walk #lock button {
+  min-height: 46px;
+  margin: 18px 2px 0;
+  padding: 0 20px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.walk #lock button:hover {
+  background: var(--red);
+}
+.walk #seek[hidden] {
+  display: none;
+}
+.walk #lock #seek:not(:hover) {
+  background: #e5dcc4;
+  color: var(--ink);
+}
+.walk #onward.high {
+  bottom: 112px;
+}
+
+/* before the engine starts, and without JavaScript: just the sentence, on paper */
+.walk:not(.ready) {
+  min-height: 100vh;
+  background: #f1e7cf;
+}
+.walk:not(.ready) :is(#hint, #mail, canvas) {
+  visibility: hidden;
+}
+
+/* a phone on its side: smaller words, and the button out of the way */
+@media (max-height: 480px) {
+  .walk .say,
+  .walk .say:is([data-w='crab'], [data-w='build'], [data-w='poem'], [data-w='music'], [data-w='photo']) {
+    font-size: 31px;
+    padding-block: 52px 46px;
+  }
+  .walk .say .a {
+    max-width: 15em;
+  }
+  .walk #hint {
+    padding-bottom: 8px;
+    font-size: 14px;
+  }
+  .walk #hint > span {
+    padding: 5px 12px;
+  }
+  .walk .line {
+    font-size: 27px;
+    top: 54px;
+  }
+  .walk .line.big {
+    font-size: 42px;
+  }
+  .walk .line.low {
+    bottom: 26px;
+  }
+  .walk #onward {
+    left: auto;
+    right: max(5vw, 14px);
+    bottom: 12px;
+    transform: none;
+  }
+  .walk #onward.high {
+    bottom: 76px;
+  }
+  .walk #lock {
+    top: 50%;
+    width: min(560px, calc(100vw - 260px));
+    padding: 24px 18px 14px;
+  }
+  .walk #ask {
+    font-size: 30px;
+  }
+  .walk #told {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .walk #lock button {
+    margin-top: 8px;
+    min-height: 40px;
+  }
+  .walk .txt {
+    bottom: 74px;
+  }
+  .walk .txt h2 {
+    font-size: 30px;
+  }
+  .walk .step {
+    bottom: 74px;
+  }
+}

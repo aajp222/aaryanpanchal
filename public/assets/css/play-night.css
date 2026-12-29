@@ -1,0 +1,73 @@
+/*
+ * After hours, in the same night as the rest of the site: his moon and his
+ * paper, red gates, gold letters. Loads after main.css and play.css and only
+ * changes how they look.
+ */
+@font-face{font-family:'Zen Kaku';src:url('../fonts/zen-kaku-gothic-new-500.woff2') format('woff2');font-weight:100 599;font-display:swap;}
+@font-face{font-family:'Zen Kaku';src:url('../fonts/zen-kaku-gothic-new-700.woff2') format('woff2');font-weight:600 900;font-display:swap;}
+@font-face{font-family:'Kaisei';src:url('../fonts/kaisei-tokumin-700.woff2') format('woff2');font-weight:100 900;font-display:swap;}
+@font-face{font-family:'Elite';src:url('../fonts/special-elite.woff2') format('woff2');font-display:swap;}
+
+:root[data-theme="play"]{
+  --accent:#ffd873;--accent-soft:#ffd87326;--glow:#0000;
+  --bg:#14233b;--bg-1:#1a2f4e;--bg-2:#24406b;
+  --ink:#f7eed6;--ink-2:#cfd8e8;--ink-3:#a3b4d0;
+  --line:#f7eed64d;--line-2:#f7eed62e;
+  --sans:'Zen Kaku','Hiragino Sans',system-ui,sans-serif;--mono:var(--sans);
+}
+body{background:#182a44 url(/walk/night-sheet.jpg) 0 0/700px;font-weight:500;}
+.bg-fx,#rail,.marquee,.bigfoot,.play-hint .blip,.scroll-cue .bar{display:none;}
+
+/* no capitals shouting from small labels */
+.hero-eyebrow,.play-hint,.scroll-cue,.eyebrow,.exhibit-note,.seq-bpm,.seq-presets button,.seq-label,.game-head .keys,
+.game-stats span,.game-overlay .go-sub,#reflexZone .rx-state,.wall-tip,.wall-shuffle,.dos .n,.dos-stamp,.connect .socials a,footer,.pol-face figcaption,.pol-back .stamp{
+  text-transform:none!important;letter-spacing:0!important;font-size:1rem!important;text-indent:0!important;}
+.hero-eyebrow,.eyebrow{color:var(--accent)!important;font-weight:700;}
+.eyebrow::before{display:none;}
+
+/* tabs, like everywhere else */
+nav{position:absolute!important;inset:0 0 auto!important;display:flex!important;gap:4px;padding:6px max(5vw,14px)!important;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+nav a,.wall-shuffle,.seq-presets button,.connect-email{display:inline-flex;align-items:center;min-height:44px;padding:0 14px!important;border:0!important;border-radius:0!important;background:#fbf6e8!important;color:#1d0f12!important;font:700 16px/1 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;transform:none!important;}
+nav a:first-child{margin-right:auto;}
+nav a:hover,.wall-shuffle:hover,.seq-presets button:hover,.connect-email:hover{background:#c9371b!important;color:#fff!important;}
+
+/* his moon over his sea, with the words kept to the left of it */
+.play-hero{background:url(/walk/night.jpg) center/cover;align-items:flex-start!important;padding-inline:max(5vw,20px);}
+.play-title,.play-sub{text-align:left!important;}
+.play-sub{padding-inline:0!important;max-width:36em!important;}
+.play-title,.h2,.connect-title,.game-overlay .go-big,#reflexZone .rx-big,.locked .q,.game-head b,.locked .txt b{font-family:'Kaisei',serif!important;font-weight:700!important;letter-spacing:0!important;}
+.play-title{font-size:clamp(3.2rem,6.6vw,6.4rem);line-height:1.05;color:#ffd873;text-shadow:0 2px 0 #0c1628,0 0 26px #0c1628;}
+.play-title em,.h2 em,.connect-title em{color:inherit;}
+.h2,.connect-title{color:#ffd873;line-height:1.14;}
+.play-sub{color:#f7eed6;text-shadow:0 0 6px #0c1628,0 0 16px #0c1628;}
+.play-hint,.scroll-cue{color:#f7eed6!important;text-shadow:0 0 6px #0c1628;}
+@media (max-width:699px){.play-hero{background-image:url(/walk/night-tall.jpg);}}
+.block.proof{background:none!important;border:0!important;}
+
+/* panels are cut straight */
+.seq,.game-card,#wall,.dos,.seq-scope,.seq-cell,.game-stats span,.locked .txt code,.redact,.dos-stamp,.pol-face,.pol-face img{border-radius:0!important;}
+.seq,.game-card,.dos,#wall{background:#1a2f4e;border:2px solid #f7eed6;}
+.game-card.locked{background:none;border-style:dashed;}
+.seq::before{display:none;}
+.seq-play{background:#ffd873;box-shadow:none;}
+.seq-cell{border:2px solid #f7eed64d;background:#14233b;}
+.seq-cell.on{box-shadow:none;}
+.seq-bpm input[type="range"]{height:4px;background:#f7eed64d;}
+.seq-bpm input[type="range"]::-webkit-slider-thumb{width:22px;height:22px;box-shadow:none;}
+.game-stats span{border-width:2px;}
+#droneCanvas{background:#14233b;}
+.game-overlay{background:#0c1628b3;backdrop-filter:none;-webkit-backdrop-filter:none;}
+#reflexZone.arming{background:#7a1f10;}
+#reflexZone.go{background:#ffd873;}
+#reflexZone.go .rx-big,#reflexZone.go .rx-note,#reflexZone.go .rx-state{color:#1d0f12;}
+#wall::before{display:none;}
+.pol{filter:none;}
+.pol-face{background:#fbf6e8;}
+.pol-face figcaption,.pol-back p{font-family:'Elite',monospace!important;color:#1d0f12;font-size:.95rem!important;line-height:1.35;}
+.pol-back .stamp{color:#6a5a5d;}
+.dos .n{color:var(--accent);font-weight:700;}
+.redact{background:#0c1628;}
+.dos:hover .redact,.dos.show .redact{background:#ffd873;color:#1d0f12;}
+.dos-stamp{color:#ffd873;border:2px solid #ffd873;opacity:1;}
+footer{border-color:#f7eed64d!important;color:#cfd8e8;}
+#progress{display:none;}

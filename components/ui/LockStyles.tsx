@@ -14,7 +14,8 @@ html[data-unlocked~="${g.slug}"] .ch-name[data-slug="${g.slug}"]{display:inline}
 html[data-unlocked~="${g.slug}"] .ch-dot[data-slug="${g.slug}"]{display:inline-block}
 html[data-unlocked~="${g.slug}"] .ch-bar[data-slug="${g.slug}"],
 html[data-unlocked~="${g.slug}"] .ch-hint[data-slug="${g.slug}"],
-html[data-unlocked~="${g.slug}"] .ch-dot-locked[data-slug="${g.slug}"]{display:none}`
+html[data-unlocked~="${g.slug}"] .ch-dot-locked[data-slug="${g.slug}"]{display:none}
+html[data-unlocked~="${g.slug}"] .way[data-slug="${g.slug}"]{--turn:-52deg}`
 ).join('\n')}
 `;
 

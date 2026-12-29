@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════
-   aaryanpanchal.com — bright editorial system.
-   Black is a text colour here, never a page colour.
+   aaryanpanchal.com. What every page starts from, and the colour arc
+   the long story is printed in. The gates, the sheets of paper and the
+   lettering live in components/walk/look.css and components/inside.
    ═══════════════════════════════════════════════════════════════ */
 
 @theme {
@@ -34,9 +35,9 @@
   --color-brick: #b04a3c;
   --color-gold: #d4a233;
 
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-jb), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--f-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--f-body), "Hiragino Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--f-body), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
@@ -77,10 +78,6 @@
    them. Both scopes run the same derivation over their own inputs. */
 :root,
 .chapter {
-  /* Variable-font axes. Rigid at 0, organic at 1. */
-  --soft: calc(10 * var(--becoming));
-  --wonk: var(--becoming);
-
   --ground: oklch(var(--ground-l) calc(var(--ground-c) * var(--chroma)) var(--ground-h));
   --accent: oklch(var(--accent-l) calc(var(--accent-c) * var(--chroma)) var(--accent-h));
   --accent-2: oklch(var(--accent2-l) calc(var(--accent2-c) * var(--chroma)) var(--accent2-h));
@@ -133,11 +130,9 @@
   a { color: inherit; text-decoration: none; }
   img, video { display: block; max-width: 100%; }
 
-  /* Display type carries the transformation in its letterforms. */
   .font-display,
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" var(--soft), "WONK" var(--wonk);
     letter-spacing: -0.022em;
     text-wrap: balance;
   }
@@ -174,6 +169,35 @@
      Scoped to main: the site nav is a <header> too, and must not be caught. */
   main header > .label:first-child {
     color: var(--accent-ink);
+  }
+}
+
+/* Going from one page to another is a step forward: the old page comes past
+   you as it fades, and the new one is already there. Browsers that can't do
+   this just change pages. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: page-past 340ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-there 560ms ease-out both;
+}
+@keyframes page-past {
+  to {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+}
+@keyframes page-there {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }
 

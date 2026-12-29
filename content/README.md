@@ -9,6 +9,10 @@ content/
   writing/*.mdx                             the archive — one file per piece
 ```
 
+The one exception is the homepage. Its words are in `components/walk/words.ts`,
+which works the same way: change the text, keep the quotes round it. The name
+check covers that file too.
+
 ---
 
 ## Adding a piece of writing
