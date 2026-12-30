@@ -129,22 +129,3 @@ export function Terminal() {
     </Frame>
   );
 }
-
-/** Index cards with the details left out. */
-export function Cards() {
-  return (
-    <Frame label="A stack of blank index cards">
-      {[3, 2, 1, 0].map((i) => (
-        <g key={i} fill="#1d3f73" transform={`translate(${i * 26} ${-i * 26})`}>
-          <rect x="46" y="136" width="300" height="180" pathLength={1} />
-          {!i && (
-            <>
-              <circle cx="86" cy="178" r="18" pathLength={1} />
-              <path pathLength={1} d="M122 172H262M122 190H218M66 232H322M66 256H322M66 280H250" />
-            </>
-          )}
-        </g>
-      ))}
-    </Frame>
-  );
-}

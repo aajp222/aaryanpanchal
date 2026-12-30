@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Inside from '@/components/inside/Inside';
 import { End, Menu, Open, pictureFor, Sheet, Tabs } from '@/components/inside/parts';
-import { Cards, Gates, Keys, MapOfIdeas, Steps, Terminal } from '@/components/inside/drawings';
+import { Gates, Keys, MapOfIdeas, Steps, Terminal } from '@/components/inside/drawings';
 
 export const metadata: Metadata = {
   title: 'Builds',
@@ -90,11 +90,11 @@ const BUILDS: Build[] = [
     act: 'Open the terminal',
   },
   {
-    name: 'Personal CRM',
-    with: '2025, plain JavaScript',
-    what: 'A single-page lead tracker for the photography work. Data lives in the browser and never leaves it, which is both a privacy decision and an excuse not to run a server.',
-    drawing: <Cards />,
-    note: 'It’s behind a passcode, because it’s my actual working copy.',
+    name: 'My to-do list',
+    with: '2026, Canvas and plain JavaScript',
+    what: 'Everything I’m working on is a gate on a hill. Each one starts as bare wood, and red lacquer runs down it as I finish the steps. When it’s done I walk through, turn round, and it’s behind me with its name and the date on it.',
+    pics: ['hill-up', 'hill-back'],
+    note: 'It only opens for me, so this is as close as you get.',
   },
 ];
 
